@@ -1,5 +1,10 @@
 # VO₂Max · Mechanik für den Prüfstand
 
+> [!WARNING]
+> **EXPERIMENTAL · Nur trockener Prüfstand mit stromloser Zellattrappe.** Nicht durch das Gerät atmen, keine Maske anlegen und keine echte Akkuzelle einsetzen. Blockade und CO₂-Rückatmung können schwere Verletzungen verursachen. Keine Trainings- oder Diagnoseentscheidungen aus Messwerten ableiten.  
+> **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
+> [Sicherheit / Safety](../../SAFETY.md) · [Zweck / Scope](../../INTENDED_USE.md) · [Haftung / Liability](../../DISCLAIMER.md)
+
 **🟧 EXPERIMENTAL · Weiterentwicklung von matluck auf Basis von [zanppa/VO2Max](https://github.com/zanppa/VO2Max).**
 
 [🟦 ORIGINAL · Originaldateien](../) · [🟩 MODIFIED · Deckel und Ausgangsmodell](Quelle/) · [🟪 NEW · Neue Prüfteile und geänderte Modelle](CAD/)

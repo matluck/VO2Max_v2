@@ -1,5 +1,10 @@
 # VO2Max_v2
 
+## 2026-12-18 · Sicherheit und Datenschutz
+
+- Nur trockener Prüfstand. Historische Betriebsanleitungen über den Originalstand erreichbar. [Warnhinweise](SAFETY.md) und Grenzen in Dokumentation und PC-Monitor ergänzt.
+- CSV-Aufzeichnung im PC-Monitor nur noch mit `--record`. Bisherige lokale Dateien bleiben erhalten. Keine Änderung der Firmware, der CAD-Geometrie oder der Lizenz.
+
 ## 2026-12-18 · Herkunft und Prüfstatus
 
 - Vergleich mit dem Original auf der Startseite sowie Herkunftstabellen für Originalmodelle, CAD, Druck und Quelle ergänzt. Geometrie und Programmcode unverändert.

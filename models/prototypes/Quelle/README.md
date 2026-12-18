@@ -1,5 +1,10 @@
 # Eingangsmodelle für den CAD-Umbau
 
+> [!WARNING]
+> **EXPERIMENTAL · Nur trockener Prüfstand mit stromloser Zellattrappe.** Nicht durch das Gerät atmen, keine Maske anlegen und keine echte Akkuzelle einsetzen. Blockade und CO₂-Rückatmung können schwere Verletzungen verursachen. Keine Trainings- oder Diagnoseentscheidungen aus Messwerten ableiten.  
+> **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
+> [Sicherheit / Safety](../../../SAFETY.md) · [Zweck / Scope](../../../INTENDED_USE.md) · [Haftung / Liability](../../../DISCLAIMER.md)
+
 [Originalmodelle von Lauri Peltonen](../../) · [Änderungen von matluck](../../../CHANGELOG.md) · [Montage](../START.md)
 
 **🟧 EXPERIMENTAL** gilt für den gesamten Prüfaufbau. Die Herkunft kennzeichnet, wer die Geometrie erstellt oder verändert hat. Nur für trockene Prüfstandversuche mit Zellattrappe.

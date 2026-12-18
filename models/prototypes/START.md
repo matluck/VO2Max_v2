@@ -1,5 +1,10 @@
 # VO₂Max · Mechanik für den trockenen Prüfstand
 
+> [!WARNING]
+> **EXPERIMENTAL · Nur trockener Prüfstand mit stromloser Zellattrappe.** Nicht durch das Gerät atmen, keine Maske anlegen und keine echte Akkuzelle einsetzen. Blockade und CO₂-Rückatmung können schwere Verletzungen verursachen. Keine Trainings- oder Diagnoseentscheidungen aus Messwerten ableiten.  
+> **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
+> [Sicherheit / Safety](../../SAFETY.md) · [Zweck / Scope](../../INTENDED_USE.md) · [Haftung / Liability](../../DISCLAIMER.md)
+
 Basis [zanppa/VO2Max](https://github.com/zanppa/VO2Max), [Fork matluck](https://github.com/matluck/VO2Max_v2/tree/fd9d4d23c226db82083edc773c42148b402ae845). Bearbeitung vom 18.12.2026 unter Beibehaltung der Projektlizenz, siehe [LICENSE](../../LICENSE). Die Venturi und die Sensorwege behalten ihre bisherige Geometrie. Das Paket ist ein mechanischer Versuch ohne Elektronik und ohne Freigabe zur Verwendung am Menschen.
 
 ## Der erste Auftrag für den Druckdienst

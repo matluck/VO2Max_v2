@@ -11,6 +11,19 @@
 # https://opensource.org/license/MIT
 
 
+# VO2Max_v2, 2026-12-18. Bench warning and explicit CSV opt-in.
+import argparse
+
+BENCH_NOTICE = "EXPERIMENTAL | Dry bench only | No human use or live battery"
+record = False
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=BENCH_NOTICE)
+    parser.add_argument('--record', action='store_true',
+                        help='Write plaintext CSV in the working directory. Synthetic bench data only.')
+    record = parser.parse_args().record
+    print(BENCH_NOTICE)
+    print("Plaintext CSV recording enabled" if record else "CSV recording off")
+
 import pyqtgraph as pg
 from pyqtgraph.Qt import QtWidgets
 import socket
@@ -28,7 +41,7 @@ import time
 samples = 300
 slowUpdateRate = 1.0   # Update the "slow" values every 1 sec
 
-record = True       # Record data also as csv file
+
 
 
 realtime_packet = 0x01  # Status byte indicating that this is a realtime packet
@@ -105,7 +118,9 @@ fontsize = '20pt'
 # Create one Qt application before constructing widgets.
 app = pg.mkQApp('VO2Max monitor')
 win = pg.GraphicsLayoutWidget()
-win.setWindowTitle('Vo2Max monitor')
+win.setWindowTitle("VO2Max | " + BENCH_NOTICE)
+win.addLabel(text=BENCH_NOTICE + (" | CSV ON" if record else " | CSV OFF"),
+             row=2, col=0, colspan=8, color='#ffbc58')
 
 win.addLabel(text='Heart rate [bpm]', row=0, col=0)
 win.addLabel(text='VO2 [ml/min/kg]', row=0, col=1)
