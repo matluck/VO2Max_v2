@@ -1,5 +1,7 @@
 # EXPERIMENTAL · Sicherheit am Prüfstand / Bench safety
 
+[Produktsicherheit · fünf offene Anforderungen](PRODUCT_SAFETY.md) · Werkstoffe, Elektrik, Kleinteile, Hygiene und Atemmechanik sind ungeprüft. Auch keine Selbsttests.
+
 **Nicht durch das Gerät atmen. Keine Maske an Menschen anlegen, auch nicht kurz oder im Selbstversuch. Keine echte Akkuzelle einsetzen.**
 
 Der Fork untersucht einen technischen Aufbau mit trockener Prüfluft und einer stromlosen Zellattrappe. Blockierte oder undichte Wege, Ventilversagen und Rückatmung können die Atmung gefährden. Ein plausibler Anzeigewert belegt weder Sicherheit noch Genauigkeit.

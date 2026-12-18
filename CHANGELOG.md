@@ -1,5 +1,7 @@
 # VO2Max_v2
 
+- 18.12.2026 · [Produktsicherheit](PRODUCT_SAFETY.md) als offene Entwicklungsanforderung für M1, E1, K1, H1 und A1 erfasst. Alle fünf Bereiche sind offen. Die Prüfliste gilt auch für direkte Änderungen. Keine technische Freigabe.
+
 ## 2026-12-18 · Sicherheit und Datenschutz
 
 - Nur trockener Prüfstand. Historische Betriebsanleitungen über den Originalstand erreichbar. [Warnhinweise](SAFETY.md) und Grenzen in Dokumentation und PC-Monitor ergänzt.

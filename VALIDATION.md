@@ -1,5 +1,7 @@
 # Prüfnachweise und Grenzen
 
+[Produktsicherheit · fünf offene Anforderungen](PRODUCT_SAFETY.md) · Werkstoffe, Elektrik, Kleinteile, Hygiene und Atemmechanik sind ungeprüft. Auch keine Selbsttests.
+
 **Gesamtstand EXPERIMENTAL · 18.12.2026. Keine Freigabe für Menschen.**
 
 | Bereich | Bisher dokumentiert | Offen |

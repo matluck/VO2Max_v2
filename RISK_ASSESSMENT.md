@@ -1,5 +1,7 @@
 # Vorläufige Gefahrenübersicht · EXPERIMENTAL
 
+[Produktsicherheit · fünf offene Anforderungen](PRODUCT_SAFETY.md) · Werkstoffe, Elektrik, Kleinteile, Hygiene und Atemmechanik sind ungeprüft. Auch keine Selbsttests.
+
 Stand 18.12.2026. Diese Liste dokumentiert offene Fragen. Eintrittswahrscheinlichkeit und Restrisiko wurden nicht abschließend bewertet. Es liegt keine normgerechte Risikofreigabe vor.
 
 | Gefahr und mögliche Folge | Vorsichtsmaßnahme im aktuellen Versuch | Fehlender Nachweis |

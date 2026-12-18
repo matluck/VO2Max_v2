@@ -1,6 +1,7 @@
 # Bearbeitbare STEP-Modelle
 
 > [!WARNING]
+> [Produktsicherheit · fünf offene Anforderungen](../../../PRODUCT_SAFETY.md) · Werkstoffe, Elektrik, Kleinteile, Hygiene und Atemmechanik sind ungeprüft. Auch keine Selbsttests.  
 > **EXPERIMENTAL · Nur trockener Prüfstand mit stromloser Zellattrappe.** Nicht durch das Gerät atmen, keine Maske anlegen und keine echte Akkuzelle einsetzen. Blockade und CO₂-Rückatmung können schwere Verletzungen verursachen. Keine Trainings- oder Diagnoseentscheidungen aus Messwerten ableiten.  
 > **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
 > [Sicherheit / Safety](../../../SAFETY.md) · [Zweck / Scope](../../../INTENDED_USE.md) · [Haftung / Liability](../../../DISCLAIMER.md)
