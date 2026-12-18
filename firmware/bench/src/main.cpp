@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// OpenVO2 Cycling Lab v0.2, 2026-12-18.
+// OpenVO2 Cycling Lab v0.4, 2026-12-18. Budget bench profile only.
 // Raw bench sensor acquisition ONLY. No VO2, no flow calibration, no medical safety function.
 // Protocols: Sensirion SDP8xx Digital datasheet; Bosch BME280 datasheet;
 // DFRobot_OxygenSensor (MIT, ZhixinLiu / DFRobot) and zanppa/VO2Max (GPLv3).
@@ -8,6 +8,7 @@
 #include <esp_timer.h>
 #include <esp_system.h>
 #include "bench_protocol.h"
+#include "sensor_module.h"
 
 #ifndef OPENVO2_SDP_ADDR
 #define OPENVO2_SDP_ADDR 0x25
@@ -163,6 +164,36 @@ void finish_bme_sample() {
         (unsigned long)f.raw_p,(unsigned long)f.raw_t,(unsigned)f.raw_h);
     finish();bme_pending=false;
 }
+// Service calls retain the existing asynchronous measurement scheduling.
+void poll_sdp() {
+    Tick sdp=sdp_clock.take(now_us());
+    if(sdp.due)sample_sdp(sdp);
+}
+void poll_o2() {
+    if(o2_pending && now_us()-o2_requested>=100000)finish_o2_sample();
+    if(!o2_pending) {Tick t=o2_clock.take(now_us());if(t.due)start_o2_sample(t);}
+}
+void poll_bme() {
+    if(bme_pending && now_us()-bme_requested>=20000)finish_bme_sample();
+    if(!bme_pending) {Tick t=bme_clock.take(now_us());if(t.due)start_bme_sample(t);}
+}
+// Exactly one compiled configuration; no silent automatic substitution.
+// Driver IDs describe software, not a sensor-identification measurement.
+static const SensorModule budget_modules[] = {
+    {"differential_pressure","sdp8xx-500pa-raw-v1",start_sdp,poll_sdp,&sdp_ok},
+    {"oxygen","sen0322-raw-v1",start_o2,poll_o2,&o2_ok},
+    {"environment","bme280-raw-v1",start_bme,poll_bme,&bme_ok},
+};
+void declare_modules() {
+    Serial.print(",\"profile\":\"budget\",\"drivers\":{");
+    bool first=true;
+    for(const auto& module:budget_modules) {
+        Serial.printf("%s\"%s\":\"%s\"",first?"":",",module.role,module.driver_id);
+        first=false;
+    }
+    Serial.print("}");
+}
+
 void setup() {
     Serial.begin(230400);
     boot_us=now_us();
@@ -170,20 +201,15 @@ void setup() {
     bus_ok=Wire.begin(21,22,100000);
     Wire.setTimeOut(10);
     record("boot",bus_ok?"read_ok":"bus_error",now_us());
-    Serial.printf(",\"fw\":\"0.2.0-bench\",\"sdp_addr\":%u,\"o2_addr\":%u,\"bme_addr\":%u,\"sdp_period_us\":%llu,\"o2_period_us\":%llu,\"bme_period_us\":%llu",
+    Serial.printf(",\"fw\":\"0.4.0-bench\",\"sdp_addr\":%u,\"o2_addr\":%u,\"bme_addr\":%u,\"sdp_period_us\":%llu,\"o2_period_us\":%llu,\"bme_period_us\":%llu",
         (unsigned)SDP_ADDR,(unsigned)O2_ADDR,(unsigned)BME_ADDR,ull(SDP_PERIOD),ull(O2_PERIOD),ull(BME_PERIOD));
-    finish();
-    if(bus_ok) {sdp_ok=start_sdp();o2_ok=start_o2();bme_ok=start_bme();}
+    declare_modules();finish();
+    initialize_modules(budget_modules,bus_ok);
     record("init","read_ok",now_us());
     Serial.printf(",\"sdp_ready\":%s,\"o2_ready\":%s,\"bme_ready\":%s",sdp_ok?"true":"false",o2_ok?"true":"false",bme_ok?"true":"false");finish();
     sdp_clock.next_us=o2_clock.next_us=bme_clock.next_us=now_us();
 }
 void loop() {
-    Tick sdp=sdp_clock.take(now_us());
-    if(sdp.due)sample_sdp(sdp);
-    if(o2_pending && now_us()-o2_requested>=100000)finish_o2_sample();
-    if(!o2_pending) {Tick t=o2_clock.take(now_us());if(t.due)start_o2_sample(t);}
-    if(bme_pending && now_us()-bme_requested>=20000)finish_bme_sample();
-    if(!bme_pending) {Tick t=bme_clock.take(now_us());if(t.due)start_bme_sample(t);}
+    poll_modules(budget_modules);
     delay(1); // no tight spin; missed slots are explicitly signaled
 }
