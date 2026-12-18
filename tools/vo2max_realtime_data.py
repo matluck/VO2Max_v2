@@ -32,7 +32,7 @@ record = True       # Record data also as csv file
 
 realtime_packet = 0x01  # Status byte indicating that this is a realtime packet
 data_format = "<BBHfffffffffff"
-headers = ["Time [s]", "Elapsed time [s]", "Status", "Reserved", "Errors", "Flow [Pa]", "O2 [%]", "Ve [l/min]", "VO2 [l/min/kg]", "VCO2 [l/min/kg]", "Freq [1/min]", "P [hPa]", "T [C]", "Texh [C]", "HR [bpm]", "RR [ms]"]
+headers = ["Time [s]", "Elapsed time [s]", "Status", "Reserved", "Errors", "Flow [Pa]", "O2 [%]", "Ve [l/min]", "VO2 [ml/min/kg]", "VCO2 [ml/min/kg]", "Freq [1/min]", "P [hPa]", "T [C]", "Texh [C]", "HR [bpm]", "RR [ms]"]
 columns = {'status':0,
            'dummy':1,
            'err':2,
@@ -81,7 +81,7 @@ def socketparse():
     if not r_data:
         return None
     
-    raw_data = sock_data.recv(buffer_size)
+    raw_data = sock_data.recv(65535)  # Receive the full UDP datagram; reject extra bytes below.
     if len(raw_data) != buffer_size:
         print(len(raw_data))
         return None
@@ -101,7 +101,8 @@ dataVE = deque([0]*samples, maxlen=samples)         # Slow
 
 fontsize = '20pt'
 
-# Create plots
+# Create one Qt application before constructing widgets.
+app = pg.mkQApp('VO2Max monitor')
 win = pg.GraphicsLayoutWidget()
 win.setWindowTitle('Vo2Max monitor')
 
@@ -133,7 +134,7 @@ win.addLabel(text='Heart Rate [bpm]', row=5, col=0, colspan=8)
 p2 = win.addPlot(row=6, col=0, rowspan=1, colspan=8)
 p2.setYRange(0, 200, padding=0)
 
-win.addLabel(text='VO2 [l/min/kg]', row=7, col=0, colspan=8)
+win.addLabel(text='VO2 [ml/min/kg]', row=7, col=0, colspan=8)
 p3 = win.addPlot(row=8, col=0, rowspan=1, colspan=8)
 p3.setYRange(0, 80, padding=0)
 
@@ -220,7 +221,6 @@ if __name__ == '__main__':
     #if True or (sys.flags.interactive != 1) or not hasattr(QtCore, 'PYQT_VERSION'):
         #QtWidgets.QApplication.instance().exec_()
         
-    app = QtWidgets.QApplication([])
     win.show()
     app.exec_()
     timer.stop()
