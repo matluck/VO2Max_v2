@@ -8,6 +8,10 @@ Goal: an affordable, modular, repairable open-source VO₂ research prototype fo
 
 - [Deutsch – Schritt-für-Schritt-Anleitung für Windows](hardware/bench/START_HERE.de.md)
 - [English – step-by-step Windows quick start](hardware/bench/START_HERE.md)
+- [Español – guía de inicio](hardware/bench/START_HERE.es.md)
+- [Français – démarrage rapide](hardware/bench/START_HERE.fr.md)
+- [Italiano – guida rapida](hardware/bench/START_HERE.it.md)
+- [简体中文 – 快速入门](hardware/bench/START_HERE.zh-CN.md)
 - [v0.2 ESP32 sensor-bench firmware](firmware/bench/README.md) · [Hardware reference and editable BOM](hardware/bench/README.md)
 - [22 mm mask interface – design decision](hardware/decisions/001-mask-interface.md)
 - [v0.1 offline reference software and tests](cycling-lab/README.md)
