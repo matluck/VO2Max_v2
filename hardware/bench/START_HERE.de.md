@@ -1,6 +1,8 @@
 # Schnellstart – VO2Max_v2 v0.2 (Windows, deutsch)
 
-[English quick start](START_HERE.md) · [Technische Hardwaredokumentation](README.md) · [Firmware](../../firmware/bench/README.md)
+[DE](START_HERE.de.md) · [EN](START_HERE.md) · [ES](START_HERE.es.md) · [FR](START_HERE.fr.md) · [IT](START_HERE.it.md) · [简体中文](START_HERE.zh-CN.md)
+
+ [Technische Hardwaredokumentation](README.md) · [Firmware](../../firmware/bench/README.md)
 
 > **Entwicklungsstand: Sensor-Prüfstand, kein Atemmessgerät.** Die Firmware wurde automatisch für den ESP32 gebaut; ein kompletter realer Aufbau ist noch nicht geprüft. Nicht mit Maske, Atemschlauch oder am Menschen betreiben. Der 22-mm-Maskenanschluss ist erst eine designseitige Festlegung für eine spätere Version.
 
