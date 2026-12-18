@@ -4,6 +4,8 @@
 
 Für die Planung gilt folgende Reihenfolge. Gefahren möglichst konstruktiv beseitigen, verbleibende Risiken durch unabhängige Schutzmaßnahmen begrenzen und deren Wirkung nachweisen. Warnungen allein schließen keine offene Gefährdung. Kosten, Reparierbarkeit und einfache Montage bleiben nachrangig, wenn ein Schutzkonflikt besteht.
 
+[Kontaktregister mit elf Prüfpositionen](models/prototypes/Kontaktregister.csv) · [Bewertung des Luftwegs](models/prototypes/LUFTWEG.md)
+
 ## Offene Anforderungen am gegenwärtigen Entwurf
 
 | ID und Bereich | Befund am Entwurf | Ziel der nächsten Konstruktion | Benötigter Nachweis |
@@ -22,7 +24,7 @@ Für jeden Entwurf und jede Ersatzteiländerung die betroffenen IDs auswerten. V
 
 | ID | Version / betroffene Baugruppe | Zustand | Nächster Nachweis |
 |---|---|---|---|
-| M1 | v12-Umbau, gesamter Luftweg | OFFEN | Kontakt- und Materialverzeichnis |
+| M1 | v12-Umbau, gesamter Luftweg | OFFEN | Kontaktregister angelegt, Materialbelege fehlen |
 | E1 | Zellfach und Stromversorgung | OFFEN | Stromlaufplan, mechanische Sicherung, Schutzkonzept |
 | K1 | Prüfplatte, Dichtungen und Ventile | OFFEN | Teileliste mit Rückhalteprinzip und Fehlerbetrachtung |
 | H1 | Kammer und beide Messleitungen | OFFEN | Trenn- und Hygienekonzept für alle benetzten Oberflächen |

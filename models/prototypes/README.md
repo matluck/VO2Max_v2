@@ -12,6 +12,8 @@
 
 Die Tabellen in [Druck](Druck/), [CAD](CAD/) und [Quelle](Quelle/) kennzeichnen jede Datei einzeln. Der Prüfstatus gilt unabhängig von der Herkunft.
 
+[Luftweg und Gehäuse](LUFTWEG.md) · [Kontaktregister](Kontaktregister.csv)
+
 [Montageanleitung](START.md) · [STL-Dateien](Druck/) · [STEP-Dateien](CAD/) · [Messvorlage](Vergleich.csv)
 
 ![Explosionsansicht](VO2-Montage.png)
