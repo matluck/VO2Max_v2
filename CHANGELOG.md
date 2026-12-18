@@ -1,5 +1,7 @@
 # VO2Max_v2
 
+- 18.12.2026 · [Hygieneprüfung am Modell](models/prototypes/HYGIENE.md), Korrektur von Montageschritt 4 und [Akkuanforderungen](BATTERY_SAFETY.md). Keine Hardwareänderung oder Freigabe.
+
 - 18.12.2026 · [Kontaktregister und Bewertung des Luftwegs](models/prototypes/LUFTWEG.md) ergänzt. Materialnachweise sind offen. Keine Geometrieänderung.
 
 - 18.12.2026 · [Produktsicherheit](PRODUCT_SAFETY.md) als offene Entwicklungsanforderung für M1, E1, K1, H1 und A1 erfasst. Alle fünf Bereiche sind offen. Die Prüfliste gilt auch für direkte Änderungen. Keine technische Freigabe.

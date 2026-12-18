@@ -6,6 +6,8 @@ Für die Planung gilt folgende Reihenfolge. Gefahren möglichst konstruktiv bese
 
 [Kontaktregister mit elf Prüfpositionen](models/prototypes/Kontaktregister.csv) · [Bewertung des Luftwegs](models/prototypes/LUFTWEG.md)
 
+[E1 · Vier Akkuanforderungen](BATTERY_SAFETY.md) · [H1 · Sichtprüfung der Druckwege](models/prototypes/HYGIENE.md)
+
 ## Offene Anforderungen am gegenwärtigen Entwurf
 
 | ID und Bereich | Befund am Entwurf | Ziel der nächsten Konstruktion | Benötigter Nachweis |
