@@ -1,10 +1,18 @@
 # VO2Max_v2 / OpenVO₂ Cycling Lab
 
-**Independent experimental fork — development work packages v0.1, v0.2 and v0.3.**
+**Independent experimental fork — development work packages v0.1 through v0.4.**
 
 Goal: an affordable, modular, repairable open-source VO₂ research prototype for cycling.
 
 ## Start here / Nachbau starten
+
+### v0.4 – common sensor platform (Budget / Medium / Pro)
+
+- [Six-language profile quick start](hardware/profiles/START_HERE.md)
+- [Architecture and sensor candidates](hardware/profiles/README.md)
+- [Machine-readable hardware profiles](firmware/bench/profiles.json)
+
+Only the Budget raw driver set is implemented; Medium and Pro are design concepts. No full respiratory device is validated or approved.
 
 ### v0.3 – offline flow-fixture software (no hardware needed)
 

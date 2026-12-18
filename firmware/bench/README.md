@@ -1,6 +1,10 @@
-# OpenVO2 v0.2 — ESP32 raw acquisition bench
+# OpenVO2 v0.4 — Modular ESP32 raw acquisition bench
 
 **Not for human use.** This independent firmware does not replace the original firmware. It is an acquisition experiment; no calibrated flow, oxygen concentration, VO2, VO2max or physiological output. v0.1 offline computation remains separate.
+
+## v0.4 profile contract
+
+The existing Budget raw driver set is organized through a shared initialization/poll module contract. A schema 1 boot record now includes fw=0.4.0-bench, profile=budget and declared driver IDs; these are software declarations only, not hardware identification. The host can inspect profile metadata and transport evidence using profile_check.py. [Multi-language profile quick start](../../hardware/profiles/START_HERE.md) · [Hardware profile reference](../../hardware/profiles/README.md). Medium and Pro are unsupported concepts. Older schema 1 logs remain readable by capture.py.
 
 ## Install / compile
 

@@ -1,4 +1,4 @@
-name: v0.2 bench firmware
+name: v0.4 modular bench firmware
 on:
   push:
     branches: ['cycling-lab-v*']
@@ -23,6 +23,10 @@ jobs:
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror -Ifirmware/bench/include firmware/bench/tests/test_bench_protocol.cpp -o bench-test
           ./bench-test
+          g++ -std=c++11 -Wall -Wextra -Werror -Ifirmware/bench/include firmware/bench/tests/test_sensor_module.cpp -o module-test
+          ./module-test
+      - run: python firmware/bench/host/profile_check.py demo synthetic-profile.jsonl
+      - run: python firmware/bench/host/profile_check.py check budget synthetic-profile.jsonl
   esp32:
     runs-on: ubuntu-latest
     steps:
