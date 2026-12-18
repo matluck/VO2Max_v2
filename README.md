@@ -1,8 +1,18 @@
 # VO2Max_v2 / OpenVO₂ Cycling Lab
 
-**Independent experimental fork — development work package v0.1 (2026-12-18).**
+**Independent experimental fork — development work packages v0.1 and v0.2.**
 
-Goal: an affordable, modular, repairable open-source VO₂ research prototype for cycling. The [v0.1 software, tests and instructions](cycling-lab/README.md) are an offline reference implementation; the firmware is **not validated for human use**. Do not use the draft patch as a ready-to-flash release.
+Goal: an affordable, modular, repairable open-source VO₂ research prototype for cycling.
+
+## Start here / Nachbau starten
+
+- [Deutsch – Schritt-für-Schritt-Anleitung für Windows](hardware/bench/START_HERE.de.md)
+- [English – step-by-step Windows quick start](hardware/bench/START_HERE.md)
+- [v0.2 ESP32 sensor-bench firmware](firmware/bench/README.md) · [Hardware reference and editable BOM](hardware/bench/README.md)
+- [22 mm mask interface – design decision](hardware/decisions/001-mask-interface.md)
+- [v0.1 offline reference software and tests](cycling-lab/README.md)
+
+**v0.2 is a development sensor bench only, not a human-use or VO₂max measurement release.** Start with software tests and an ESP32 alone; the full physical assembly is not validated. Do not treat the original assembly documentation or v0.1 draft patch as an approved build or ready-to-use release.
 
 [Credits and provenance](CREDITS.md) · [Changelog](cycling-lab/CHANGELOG.md) · [Project plan](cycling-lab/docs/PROJEKTPLAN.md)
 
