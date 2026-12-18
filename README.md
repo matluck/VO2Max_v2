@@ -1,3 +1,15 @@
+# VO2Max_v2 / OpenVO₂ Cycling Lab
+
+**Independent experimental fork — development work package v0.1 (2026-12-18).**
+
+Goal: an affordable, modular, repairable open-source VO₂ research prototype for cycling. The [v0.1 software, tests and instructions](cycling-lab/README.md) are an offline reference implementation; the firmware is **not validated for human use**. Do not use the draft patch as a ready-to-flash release.
+
+[Credits and provenance](CREDITS.md) · [Changelog](cycling-lab/CHANGELOG.md) · [Project plan](cycling-lab/docs/PROJEKTPLAN.md)
+
+The original upstream documentation follows unchanged. Its project status and assembly instructions do not establish device safety or accuracy.
+
+---
+
 # Vo2max
 A portable and affordable DIY [spirometer](https://en.wikipedia.org/wiki/Spirometer) project to measure [VO2 Max](https://en.wikipedia.org/wiki/VO2_max) during an excercise. This is still a prototype and heavily in development.
 
