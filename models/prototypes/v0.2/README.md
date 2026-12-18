@@ -6,6 +6,17 @@
 
 [Sechs Einzelteile als STEP-Baugruppe](Montage.step) · [Parametrische Quelle](build.py) · [Prüfergebnis](Test.txt) · [Risiken und Nachweise](Pruefplan.csv)
 
+## Interaktive 3D-Montage · NEW · 19.12.2026
+
+[VO2Max-3D.html](VO2Max-3D.html) öffnen, rechts oben **Download raw file** wählen und die heruntergeladene HTML-Datei im Browser starten. Die sechs STL-Netze sind enthalten. Die Ansicht funktioniert offline. GitHub zeigt die Datei als Quelltext.
+
+- Mausrad vorwärts montiert, rückwärts trennt die Teile. Alternativ den Regler, die Endpositionen oder „Ablauf“ verwenden. Auf Touchscreens zwei Finger auseinanderziehen oder zusammenführen.
+- Ziehen dreht, rechte Maustaste und Ziehen verschiebt. Umschalt + Mausrad oder + und − verändern die Vergrößerung. In der Einzelansicht zoomt das Rad direkt.
+- Ein Teil anklicken und „Einzeln“ wählen oder per Häkchen verdeckende Teile ausblenden. „Baugruppe“ holt alle Teile zurück.
+- „Maße · mm“ zeigt die montierte Gruppe oder ein gewähltes Teil von oben, vorn und von der Seite. Die Tabelle ergänzt die Maßlinien. CAD-Nennmaße ohne Toleranzangaben. Die Öffnungsbewegung illustriert die Anordnung nach Entfernen der Schrauben. Keine physikalische Simulation.
+
+Für Entwickler aktualisiert [pack.py](pack.py) mit Python und NumPy die eingebetteten Netze aus den sechs STLs im selben Ordner. Bei Geometrieänderungen auch Z-Versätze, Maßdaten, Beschriftungen und Bewegungen mit build.py abgleichen.
+
 ![Links die grüne Messstrecke, rechts das blaue Fach mit orangefarbener Attrappe. Schrauben sind ausgeblendet.](Ansicht.jpg)
 
 ## Was wir prüfen wollen

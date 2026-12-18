@@ -6,6 +6,8 @@
 > **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
 > [Sicherheit / Safety](SAFETY.md) · [Zweck / Scope](INTENDED_USE.md) · [Haftung / Liability](DISCLAIMER.md)
 
+**[Interaktive 3D-Montage mit Maßen](models/prototypes/v0.2/)** · [HTML-Datei](models/prototypes/v0.2/VO2Max-3D.html) herunterladen und offline im Browser öffnen.
+
 **[Mechanik V0.2 · Öffnungsprobe und sechs STL-Dateien](models/prototypes/v0.2/)** · Neuer separater Prüfaufbau mit offen zugänglicher Messstrecke und stromloser Modulattrappe. Nur zur Passprobe.
 
 [Offene Risiken](RISK_ASSESSMENT.md) · [Prüfnachweise](VALIDATION.md) · [Datenschutz](PRIVACY.md) · [Problem melden](SECURITY.md) · [Mitwirken](CONTRIBUTING.md)
