@@ -1,10 +1,18 @@
 # VO2Max_v2 / OpenVO₂ Cycling Lab
 
-**Independent experimental fork — development work packages v0.1 through v0.4.**
+**Independent experimental fork — development work packages v0.1 through v0.5.**
 
 Goal: an affordable, modular, repairable open-source VO₂ research prototype for cycling.
 
 ## Start here / Nachbau starten
+
+### v0.5 – optional printable electronics mockup and soldering practice
+
+- [Editable CAD source and printable STL models](hardware/enclosure/README.md)
+- [Deutsch – Schritt für Schritt löten](hardware/assembly/LOETANLEITUNG.de.md)
+- [Six-language soldering practice card](hardware/assembly/SOLDERING_QUICK_START.md)
+
+**Unpowered fit-check and practice only.** No enclosure, PCB or cable harness is released for powered or human use. The primary no-printer path remains a purchased enclosure.
 
 ### v0.4 – common sensor platform (Budget / Medium / Pro)
 
