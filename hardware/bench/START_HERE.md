@@ -1,6 +1,8 @@
 # Start here – VO2Max_v2 v0.2 (Windows, English)
 
-[Deutscher Schnellstart](START_HERE.de.md) · [Hardware reference](README.md) · [Firmware reference](../../firmware/bench/README.md)
+[DE](START_HERE.de.md) · [EN](START_HERE.md) · [ES](START_HERE.es.md) · [FR](START_HERE.fr.md) · [IT](START_HERE.it.md) · [简体中文](START_HERE.zh-CN.md)
+
+ [Hardware reference](README.md) · [Firmware reference](../../firmware/bench/README.md)
 
 > **Development sensor bench only.** Do not connect this prototype to a breathing circuit, wear it, or use it on a person. The software has compiled in automated CI, but the complete physical build is unverified. The proposed 22 mm mask interface is for a future release.
 
