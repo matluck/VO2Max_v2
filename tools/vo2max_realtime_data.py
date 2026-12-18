@@ -1,3 +1,4 @@
+# VO2Max_v2, 2026-12-18: correct units, Qt startup and UDP length checks.
 # Simple example to receive, plot and store as csv
 # the realtime data sent by the vo2max mask over Wifi & UDP
 

@@ -1,3 +1,5 @@
+> Historical review before the mechanical changes. See the [current prototype](../models/prototypes/) and [changelog](../CHANGELOG.md).
+
 # Stock-first optimization / Bestandsoptimierung
 
 Basis: original fork main, commit `fd9d4d23c226db82083edc773c42148b402ae845` (upstream [zanppa/VO2Max](https://github.com/zanppa/VO2Max)). This branch is independent of the earlier experimental drafts. Preserve upstream attribution and license. No changes to the airflow path, firmware, PCB or enclosure are proposed in this first patch.

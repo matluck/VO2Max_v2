@@ -1,0 +1,13 @@
+Pruefplatte 1 True 3070.334
+Flanschprobe 1 True 4603.964
+Zellattrappe 1 True 7918.384
+Alt Zellattrappe 0.0
+Mulde Abtrag 427.24049674271373
+Grundkoerper 1 True 78304.078
+Deckel Ueberschneidung 0.0
+Platte Ueberschneidung 0.0
+Platte-Deckel Ueberschneidung 0.0
+Dichtung-Platte Ueberschneidung 0.0
+Dichtung-Koerper Ueberschneidung 0.0
+Zellattrappe Ueberschneidung 0.0
+Zellattrappe-Deckel Ueberschneidung 0.0

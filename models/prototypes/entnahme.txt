@@ -1,0 +1,5 @@
+Auszug, Schnittvolumen mm3 0.0
+Kern -19.5 -32 Schnittvolumen mm3 0.0
+Kern -19.5 -9.5 Schnittvolumen mm3 0.0
+Kern 19.5 -32 Schnittvolumen mm3 0.0
+Kern 19.5 -9.5 Schnittvolumen mm3 0.0

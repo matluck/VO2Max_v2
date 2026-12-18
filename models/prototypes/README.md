@@ -1,0 +1,15 @@
+# VO₂Max · Mechanik für den Prüfstand
+
+[Montageanleitung](START.md) · [STL-Dateien](Druck/) · [STEP-Dateien](CAD/) · [Messvorlage](Vergleich.csv)
+
+![Explosionsansicht](VO2-Montage.png)
+
+Die Wechselplatte ist eine Passprobe. Die 22,4-mm-Bohrung ist keine genormte Maskenkupplung. Für das Akkufach nur die stromlose Attrappe verwenden. Dichtigkeit, Atemwiderstand und Schutz vor Kondensat sind nicht nachgewiesen. Keine Atem- oder Belastungstests.
+
+Für den ersten Druck nur [Flanschprobe](Druck/Flanschprobe.stl), [Prüfplatte](Druck/Pruefplatte.stl) und [Druckkanalprobe](Druck/Probe-Druckkanaele.stl) auswählen. Der [Grundkörper](Druck/Grundkoerper.stl) ist für den zweiten Schritt vorgesehen.
+
+## English
+
+Dry bench prototypes only. Use the unpowered dummy cell. The plate has a clearance hole, not a validated mask connection. Do not use for breathing or exercise. STL files have print orientations. The STEP parts use assembly coordinates. Load the cover from [Quelle](Quelle/Deckel-Fase.step) and the modified body from [CAD](CAD/Grundkoerper.step). The flange coupon is separate.
+
+[Design history](../../CHANGELOG.md) · [Attribution](../../CREDITS.md)

@@ -1,0 +1,7 @@
+Druck/Pruefplatte.stl 6328 bad edges 0 degenerate 0 volume 3069.77 footprint 1050.0 low 0.0 overhang mm2 0.0
+Druck/Grundkoerper.stl 234542 bad edges 0 degenerate 0 volume 78283.5 footprint 266.4 low 0.0 overhang mm2 3772.5
+Druck/Diffusor-Versuch.stl 31286 bad edges 0 degenerate 0 volume 6288.55 footprint 189.6 low -0.0 overhang mm2 0.0
+Druck/Probe-Druckkanaele.stl 99834 bad edges 0 degenerate 0 volume 8602.88 footprint 134.1 low 0.0 overhang mm2 291.5
+Druck/Deckel-Fase.stl 36468 bad edges 0 degenerate 0 volume 23723.42 footprint 1626.5 low 0.0 overhang mm2 2080.1
+Druck/Flanschprobe.stl 5128 bad edges 0 degenerate 0 volume 4603.35 footprint 668.2 low 0.0 overhang mm2 0.0
+Druck/Zellattrappe.stl 588 bad edges 0 degenerate 0 volume 7916.01 footprint 158.3 low 0.0 overhang mm2 0.0

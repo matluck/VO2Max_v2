@@ -1,0 +1,8 @@
+# VO2Max_v2
+
+## 2026-12-18 · Prüfstand / bench prototype
+
+- Ausgangspunkt [fd9d4d2](https://github.com/matluck/VO2Max_v2/commit/fd9d4d23c226db82083edc773c42148b402ae845). Originale unter models/ bleiben an ihren bisherigen Pfaden.
+- PC-Monitor aus [#6](https://github.com/matluck/VO2Max_v2/pull/6) mit korrigierten Einheiten, Qt-Start und UDP-Längenprüfung. Die ursprüngliche ESP32-Firmware bleibt unverändert.
+- [Mechanik](models/prototypes/) mit geänderten Schraubaufnahmen, Dichtungsnut, Akkuzugang, angefastem Deckel, separatem Versuchs-Diffusor und Probestücken. Die Quellskripte und Prüfprotokolle liegen neben der [Anleitung](models/prototypes/START.md).
+- Geometrie und STL-Netze rechnerisch geprüft. Druck, Montage, Dichtheit, Atemsicherheit und Messgenauigkeit stehen aus. Die früheren Entwicklungsentwürfe #1–5 sind nicht Bestandteil dieses Stands.

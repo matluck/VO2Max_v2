@@ -1,3 +1,19 @@
+# VO2Max_v2
+
+[DE](docs/DE/) · [EN](docs/EN/) · [ES](docs/ES/) · [FR](docs/FR/) · [IT](docs/IT/) · [ZH](docs/ZH/)
+
+**Experimenteller Prüfstand · Experimental bench hardware**
+
+[Montage und Druck](models/prototypes/START.md) · [7 STL-Dateien](models/prototypes/Druck/) · [CAD](models/prototypes/CAD/) · [PC-Monitor](tools/vo2max_realtime_data.py) · [Änderungen](CHANGELOG.md) · [Credits](CREDITS.md)
+
+[![CAD-Montageansicht](models/prototypes/VO2-Montage.png)](models/prototypes/)
+
+Der Umbau ist für trockene Prüfstandversuche mit einer Zellattrappe vorgesehen. Die Maskenkupplung und die sichere Akkuhalterung sind offen. Keine Anwendung am Menschen. Die folgende Originalanleitung beschreibt den ursprünglichen Stand.
+
+The modified parts are for dry bench tests with a dummy cell only. The mask interface and battery retention are unverified. No human use. The original documentation below describes the upstream design.
+
+---
+
 # Vo2max
 A portable and affordable DIY [spirometer](https://en.wikipedia.org/wiki/Spirometer) project to measure [VO2 Max](https://en.wikipedia.org/wiki/VO2_max) during an excercise. This is still a prototype and heavily in development.
 

@@ -1,0 +1,16 @@
+Versatz +X 0 mm, Schnitt in mm3 0.0
+Versatz +X 1 mm, Schnitt in mm3 0.0
+Versatz +X 2 mm, Schnitt in mm3 0.0
+Versatz +X 3 mm, Schnitt in mm3 0.0
+Versatz +X 4 mm, Schnitt in mm3 0.0
+Versatz +X 5 mm, Schnitt in mm3 0.0
+Versatz +X 6 mm, Schnitt in mm3 0.0
+Versatz +X 8 mm, Schnitt in mm3 0.0
+Versatz +X 10 mm, Schnitt in mm3 0.0
+Versatz +X 12 mm, Schnitt in mm3 0.0
+CAD/Diffusor-Versuch.step True 1
+CAD/Zellattrappe.step True 1
+CAD/Grundkoerper.step True 1
+CAD/Flanschprobe.step True 1
+CAD/Dichtung-komprimiert.step True 1
+CAD/Pruefplatte.step True 1

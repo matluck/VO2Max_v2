@@ -1,0 +1,3 @@
+6290.187408649217 True 1
+Quelle/Deckel-Fase.step Schnittvolumen 0.0 Abstand 3.727585318633537
+CAD/Grundkoerper.step Schnittvolumen 0.0 Abstand 0.0
