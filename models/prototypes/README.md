@@ -6,6 +6,8 @@
 > **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
 > [Sicherheit / Safety](../../SAFETY.md) · [Zweck / Scope](../../INTENDED_USE.md) · [Haftung / Liability](../../DISCLAIMER.md)
 
+**[Mechanik V0.2 · Öffnungsprobe und sechs STL-Dateien](v0.2/)** · Neuer separater Prüfaufbau mit offen zugänglicher Messstrecke und stromloser Modulattrappe. Nur zur Passprobe.
+
 **🟧 EXPERIMENTAL · Weiterentwicklung von matluck auf Basis von [zanppa/VO2Max](https://github.com/zanppa/VO2Max).**
 
 [🟦 ORIGINAL · Originaldateien](../) · [🟩 MODIFIED · Deckel und Ausgangsmodell](Quelle/) · [🟪 NEW · Neue Prüfteile und geänderte Modelle](CAD/)

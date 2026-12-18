@@ -1,0 +1,12 @@
+ID;Gefahr;Vorgesehene Maßnahme;Erforderlicher Nachweis;Status;Beleg
+M1;Partikel und Emissionen;Kontaktteile mit dokumentiertem Prozess wählen;Partikel und flüchtige Stoffe sowie Kondensat am fertigen Bauteil bewerten;OFFEN;
+E1;Kurzschluss Überhitzung Verpolung;Geschütztes Wechselmodul getrennt vom Luftweg;Schutzkonzept und thermische Fehlerfallprüfung durch Fachstelle;OFFEN;
+E1;Modul löst sich;Geschlossenes verschraubtes Fach;Bewegungs- und Rückhalteprüfung mit maß- und massengleicher Attrappe;OFFEN;
+K1;Lose Teile;Befestiger außerhalb des Luftwegs sichern;Vollständigkeit nach Wechseln und Bruchprüfung dokumentieren;OFFEN;
+H1;Rückstände im Kanal;Öffnen und direkte Sicht auf Wandungen;Zugänglichkeit am realen Muster und separate Aufbereitungsvalidierung;OFFEN;
+H1;Kondensat in P1 P2 oder Gasleitung;Benetzte Teile wechselbar planen;Schutzwirkung und Einfluss auf Signal und Trocknung separat belegen;OFFEN;
+A1;Leck an Trennfuge oder Kupplung;Dichtkonzept und eindeutige Anschlusszeichnung;Leckrate in beiden Richtungen vor und nach Wechselzyklen gegen festgelegten Grenzwert;OFFEN;
+A1;Atemwiderstand oder Blockade;Unabhängige Ausfallsicherheit prüfen;Druckverlustkurven einschließlich Spitzenfluss Blockade und Ventilfehler am Simulator;OFFEN;
+A1;CO2-Rückatmung;Totraum des Gesamtsystems begrenzen;Dynamische Rückatmung mit unabhängigem CO2-Messgerät am Atemsimulator bewerten;OFFEN;
+A1;Vertauschte Messstellen;Mechanische Verdrehsicherung entwickeln;Falsche Montage bei gedrehtem Kanal und gedrehter Druckplatte ausschließen;OFFEN;
+A1;Fehlerhafte Messwerte;Eigene Kennlinie je Kopf mit Referenz erfassen;Nullpunkt Drift dynamischer Durchfluss und integriertes Referenzvolumen mit Unsicherheit dokumentieren;OFFEN;

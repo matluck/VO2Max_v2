@@ -1,0 +1,8 @@
+Basis.stl 3404 triangles
+Kanal.stl 1756 triangles
+Druckplatte.stl 3396 triangles
+Fach.stl 1724 triangles
+Block.stl 12 triangles
+Deckel.stl 1708 triangles
+PASS: 15 solid pairs, 8 bolt axes and head envelopes, 5 vertical lift paths
+PASS: 2 straight taps, channel sections 120 / 80 / 120 mm²

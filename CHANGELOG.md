@@ -1,5 +1,7 @@
 # VO2Max_v2
 
+- 18.12.2026 · [Mechanik V0.2](models/prototypes/v0.2/) als separate Passprobe. Teilbarer Kanal, entnehmbarer Block, CAD-Tests und offener Prüfplan. Bisherige Modelle unverändert.
+
 - 18.12.2026 · [Hygieneprüfung am Modell](models/prototypes/HYGIENE.md), Korrektur von Montageschritt 4 und [Akkuanforderungen](BATTERY_SAFETY.md). Keine Hardwareänderung oder Freigabe.
 
 - 18.12.2026 · [Kontaktregister und Bewertung des Luftwegs](models/prototypes/LUFTWEG.md) ergänzt. Materialnachweise sind offen. Keine Geometrieänderung.
