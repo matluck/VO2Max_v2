@@ -1,18 +1,38 @@
-# VO2Max_v2
+# VO2Max_v2 – Open Source Community Edition
+
+**Weiterentwicklung von [matluck](https://github.com/matluck) auf Basis von [VO2Max](https://github.com/zanppa/VO2Max) von Lauri Peltonen (zanppa).**  
+Independent fork maintained by matluck. [Original snapshot](https://github.com/matluck/VO2Max_v2/tree/fd9d4d23c226db82083edc773c42148b402ae845) · [Credits](CREDITS.md) · [GPLv3](LICENSE)
 
 [DE](docs/DE/) · [EN](docs/EN/) · [ES](docs/ES/) · [FR](docs/FR/) · [IT](docs/IT/) · [ZH](docs/ZH/)
 
-**Experimenteller Prüfstand · Experimental bench hardware**
+**🟧 EXPERIMENTAL** · Nur für trockene Prüfstandversuche mit Zellattrappe. Keine Anwendung am Menschen.  
+Dry bench tests with a dummy cell only. No human use.
 
-[Montage und Druck](models/prototypes/START.md) · [7 STL-Dateien](models/prototypes/Druck/) · [CAD](models/prototypes/CAD/) · [PC-Monitor](tools/vo2max_realtime_data.py) · [Änderungen](CHANGELOG.md) · [Credits](CREDITS.md)
+## Was hat sich gegenüber dem Original geändert?
 
-[![CAD-Montageansicht](models/prototypes/VO2-Montage.png)](models/prototypes/)
+| Bereich | Original von zanppa | Beitrag von VO2Max_v2 | Herkunft |
+|---|---|---|---|
+| Messung | Venturi, Druckwege, ESP32-Firmware | Unverändert übernommen | 🟦 ORIGINAL |
+| [Gehäuse](models/prototypes/Druck/) | Hauptkörper und Deckel v12 | Schraubaufnahmen, geänderte Deckelkanten und seitlicher Akkuzugang | 🟩 MODIFIED |
+| [Maskenseite](models/prototypes/CAD/) | Maskenhalter v10 | Separate Prüfplatte mit Dichtnut und Flanschprobe | 🟪 NEW |
+| [Auslass](models/prototypes/CAD/Diffusor-Versuch.step) | Enger Kanalaustritt | Separater Diffusor für den Prüfstand | 🟪 NEW |
+| [PC-Monitor](tools/vo2max_realtime_data.py) | Python-Liveanzeige und CSV | Einheiten, Qt-Start und UDP-Paketprüfung korrigiert | 🟩 MODIFIED |
+| [Dokumentation](models/prototypes/START.md) | Englische Bauanleitung | Deutsche Montageanleitung und sechs Kurzstarts | 🟪 NEW |
 
-Der Umbau ist für trockene Prüfstandversuche mit einer Zellattrappe vorgesehen. Die Maskenkupplung und die sichere Akkuhalterung sind offen. Keine Anwendung am Menschen. Die folgende Originalanleitung beschreibt den ursprünglichen Stand.
+**⬜ PLANNED** · 22-mm-Maskenkupplung, sichere Akkuhalterung und Kondensatschutz. Die aktuelle Prüfbohrung ist keine genormte Kupplung.
 
-The modified parts are for dry bench tests with a dummy cell only. The mask interface and battery retention are unverified. No human use. The original documentation below describes the upstream design.
+**Herkunft** · 🟦 ORIGINAL unverändert übernommen · 🟩 MODIFIED aus dem Original abgeleitet · 🟪 NEW im Fork neu entwickelt.  
+**Status** · 🟧 EXPERIMENTAL praktisch noch nicht validiert · ⬜ PLANNED noch nicht umgesetzt.
+
+[Originalmodelle](models/) · [7 STL-Dateien](models/prototypes/Druck/) · [CAD](models/prototypes/CAD/) · [Quellmodelle](models/prototypes/Quelle/) · [Änderungen](CHANGELOG.md)
+
+[![CAD-Montageansicht des Forks](models/prototypes/VO2-Montage.png)](models/prototypes/)
 
 ---
+
+## Originalanleitung von Lauri Peltonen · Upstream documentation
+
+Die folgende Anleitung beschreibt den ursprünglichen Stand. Für die Änderungen am Prüfstand gilt die [Montageanleitung des Forks](models/prototypes/START.md).
 
 # Vo2max
 A portable and affordable DIY [spirometer](https://en.wikipedia.org/wiki/Spirometer) project to measure [VO2 Max](https://en.wikipedia.org/wiki/VO2_max) during an excercise. This is still a prototype and heavily in development.

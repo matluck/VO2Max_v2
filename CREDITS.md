@@ -11,3 +11,7 @@ VO2Max_v2 is an independent fork and extension of the original project. It is no
 Thanks to these authors and the contributors to their respective projects.
 
 Copyright 2024, 2025 Lauri Peltonen. The fork retains the [GPLv3 license](LICENSE). Third-party notices and the MIT notice in the PC monitor remain in their files. See [changes](CHANGELOG.md) for the modifications dated 2026-12-18.
+
+## VO2Max_v2 contributions
+
+[matluck](https://github.com/matluck/VO2Max_v2) maintains this independent fork. Changes dated 2026-12-18 include the PC monitor fixes, revised body and cover, bench fixtures and documentation. See the [original files](models/), [CAD inventory](models/prototypes/CAD/), [print inventory](models/prototypes/Druck/) and [source models](models/prototypes/Quelle/) for individual attribution. Prototype status does not imply upstream approval or validation.

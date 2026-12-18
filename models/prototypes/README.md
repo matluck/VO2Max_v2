@@ -1,5 +1,11 @@
 # VO₂Max · Mechanik für den Prüfstand
 
+**🟧 EXPERIMENTAL · Weiterentwicklung von matluck auf Basis von [zanppa/VO2Max](https://github.com/zanppa/VO2Max).**
+
+[🟦 ORIGINAL · Originaldateien](../) · [🟩 MODIFIED · Deckel und Ausgangsmodell](Quelle/) · [🟪 NEW · Neue Prüfteile und geänderte Modelle](CAD/)
+
+Die Tabellen in [Druck](Druck/), [CAD](CAD/) und [Quelle](Quelle/) kennzeichnen jede Datei einzeln. Der Prüfstatus gilt unabhängig von der Herkunft.
+
 [Montageanleitung](START.md) · [STL-Dateien](Druck/) · [STEP-Dateien](CAD/) · [Messvorlage](Vergleich.csv)
 
 ![Explosionsansicht](VO2-Montage.png)

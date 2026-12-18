@@ -1,5 +1,9 @@
 # VO2Max_v2
 
+## 2026-12-18 · Herkunft und Prüfstatus
+
+- Vergleich mit dem Original auf der Startseite sowie Herkunftstabellen für Originalmodelle, CAD, Druck und Quelle ergänzt. Geometrie und Programmcode unverändert.
+
 ## 2026-12-18 · Prüfstand / bench prototype
 
 - Ausgangspunkt [fd9d4d2](https://github.com/matluck/VO2Max_v2/commit/fd9d4d23c226db82083edc773c42148b402ae845). Originale unter models/ bleiben an ihren bisherigen Pfaden.
