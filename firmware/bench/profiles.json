@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "notice": "NON-HUMAN BENCH ONLY. No physiological measurement, accuracy or safety approval.",
+  "platform": {
+    "id": "esp32-common-bench",
+    "controller": "classic ESP32-WROOM-32 DevKit",
+    "raw_schema": 1,
+    "transport": "USB serial JSONL",
+    "physical_mask_interface_target_mm": 22,
+    "battery": "removable protected regulated pack; mechanical and electrical design not validated",
+    "module_bus": "verified 3.3 V I2C budget bus; future keyed adapters for other power and protocols"
+  },
+  "profiles": {
+    "budget": {
+      "status": "raw_driver_implemented_hardware_unverified",
+      "complete_device_target_eur": [150, 150],
+      "firmware": "0.4.0-bench",
+      "intended_future_measurement": "time-averaged research; no approved VO2 output",
+      "modules": {
+        "differential_pressure": {
+          "driver": "sdp8xx-500pa-raw-v1",
+          "candidate": "Sensirion SDP810-500Pa",
+          "kind": "sdp",
+          "addresses": [37, 38],
+          "default_address": 37,
+          "period_us": 20000,
+          "output": "differential pressure Pa; no calibrated flow"
+        },
+        "oxygen": {
+          "driver": "sen0322-raw-v1",
+          "candidate": "DFRobot SEN0322",
+          "kind": "o2",
+          "addresses": [112, 113, 114, 115],
+          "default_address": 115,
+          "period_us": 500000,
+          "output": "uninterpreted register bytes; no O2 concentration"
+        },
+        "environment": {
+          "driver": "bme280-raw-v1",
+          "candidate": "Bosch BME280",
+          "kind": "bme",
+          "addresses": [118, 119],
+          "default_address": 118,
+          "period_us": 1000000,
+          "output": "uncompensated raw ADC and factory trim"
+        },
+        "carbon_dioxide": {"driver": null, "candidate": null, "status": "not_included"}
+      }
+    },
+    "medium": {
+      "status": "concept_no_drivers_for_upgrades",
+      "complete_device_target_eur": [250, 400],
+      "firmware": null,
+      "intended_future_measurement": "time-averaged O2/CO2 research; no approved output",
+      "modules": {
+        "differential_pressure": {"driver": null, "candidate": "SDP810 plus an independently characterized replaceable head", "status": "head_unselected"},
+        "oxygen": {"driver": null, "candidate": "better validated gas sensor; unselected", "status": "unselected"},
+        "environment": {"driver": "bme280-raw-v1", "candidate": "Bosch BME280", "status": "reuse_candidate_only"},
+        "carbon_dioxide": {"driver": null, "candidate": "appropriate range and response NDIR; unselected", "status": "unselected"}
+      }
+    },
+    "pro": {
+      "status": "concept_no_drivers_for_upgrades",
+      "complete_device_target_eur": [500, null],
+      "firmware": null,
+      "intended_future_measurement": "breath-by-breath research target, not established",
+      "modules": {
+        "flow": {"driver": null, "candidate": "bidirectional high-range characterized flow measurement", "status": "unselected"},
+        "oxygen": {"driver": null, "candidate": "fast gas-specific O2 measurement, unselected", "status": "unselected"},
+        "environment": {"driver": null, "candidate": "validated environmental and sampling-condition measurement", "status": "unselected"},
+        "carbon_dioxide": {"driver": null, "candidate": "fast appropriate-range CO2 measurement, unselected", "status": "unselected"}
+      }
+    }
+  }
+}
