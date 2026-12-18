@@ -1,0 +1,5 @@
+net,ESP32 DevKit classic,DFRobot SEN0322,BME280 breakout,SDP810-500Pa (datasheet bottom view),notes
+3V3,3V3,VCC or +,VCC or VIN only if 3.3V compatible,pin 2 VDD,verify rail current and exact board labels
+GND,GND,GND or -,GND,pin 3 GND,common reference
+SDA,GPIO21,SDA,SDA,pin 4 SDA,one effective pullup network to 3.3 V only
+SCL,GPIO22,SCL,SCL,pin 1 SCL,one effective pullup network to 3.3 V only

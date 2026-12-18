@@ -1,0 +1,8 @@
+ref,component,selection,estimated_min_eur,estimated_max_eur,notes
+U1,ESP32 DevKit,classic ESP32-WROOM-32 with USB and fitted headers,8,12,replaceable standard module
+U2,Oxygen sensor,DFRobot SEN0322 I2C breakout,55,65,verify revision and connector
+U3,Differential pressure sensor,Sensirion SDP810-500Pa,28,40,verify exact pressure variant and pinout
+U4,Environmental sensor,BME280 3.3V I2C breakout,5,10,not BMP280
+J1,Interconnect,short insulated leads and appropriate fitted connectors,5,10,verify pullups and strain relief
+P1,Battery concept,protected commercial removable regulated 5V USB pack with enclosure,10,20,later stage no cell-level modifications
+E1,Electronics enclosure,standard screw-fastened plastic housing and mounting,6,12,later stage

@@ -1,0 +1,5 @@
+.pio/
+__pycache__/
+*.pyc
+bench-test
+tests/test_bench_protocol
