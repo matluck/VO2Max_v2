@@ -1,0 +1,51 @@
+test_bad_csv (test_cli.CLITests.test_bad_csv) ... ok
+test_demo_and_readback (test_cli.CLITests.test_demo_and_readback) ... ok
+test_prevent_overwrite_source (test_cli.CLITests.test_prevent_overwrite_source) ... ok
+test_actual_timestamp_integration (test_core.CalibrationTests.test_actual_timestamp_integration) ... ok
+test_curve_reject (test_core.CalibrationTests.test_curve_reject) ... ok
+test_interpolation (test_core.CalibrationTests.test_interpolation) ... ok
+test_missing_flow_or_reordered_times (test_core.CalibrationTests.test_missing_flow_or_reordered_times) ... ok
+test_no_stpd_double_correction (test_core.CalibrationTests.test_no_stpd_double_correction) ... ok
+test_range_reject (test_core.CalibrationTests.test_range_reject) ... ok
+test_bad_gas_conditions (test_core.GasTests.test_bad_gas_conditions) ... ok
+test_density (test_core.GasTests.test_density) ... ok
+test_stpd_identity (test_core.GasTests.test_stpd_identity) ... ok
+test_stpd_known_factor (test_core.GasTests.test_stpd_known_factor) ... ok
+test_wet_dry (test_core.GasTests.test_wet_dry) ... ok
+test_actual_interval_duration (test_core.ModelTests.test_actual_interval_duration) ... ok
+test_co2_missing_rejected (test_core.ModelTests.test_co2_missing_rejected) ... ok
+test_demo_peak (test_core.ModelTests.test_demo_peak) ... ok
+test_gap_overlap (test_core.ModelTests.test_gap_overlap) ... ok
+test_haldane_roundtrip (test_core.ModelTests.test_haldane_roundtrip) ... ok
+test_invalid_body_weight (test_core.ModelTests.test_invalid_body_weight) ... ok
+test_invalid_fractions_zero_volume (test_core.ModelTests.test_invalid_fractions_zero_volume) ... ok
+test_invalid_inspired_conditions (test_core.ModelTests.test_invalid_inspired_conditions) ... ok
+test_nonaligned_window_rejected (test_core.ModelTests.test_nonaligned_window_rejected) ... ok
+test_o2_only_assumption_bias (test_core.ModelTests.test_o2_only_assumption_bias) ... ok
+test_o2_only_roundtrip_with_explicit_assumption (test_core.ModelTests.test_o2_only_roundtrip_with_explicit_assumption) ... ok
+test_relative_units (test_core.ModelTests.test_relative_units) ... ok
+test_rolling_gap_and_recovery (test_core.ModelTests.test_rolling_gap_and_recovery) ... ok
+test_status_and_representativeness (test_core.ModelTests.test_status_and_representativeness) ... ok
+test_unflagged_input_not_accepted (test_core.ModelTests.test_unflagged_input_not_accepted) ... ok
+test_weighting_variable_volumes (test_core.ModelTests.test_weighting_variable_volumes) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.017s
+
+OK
+OFFLINE RESEARCH MODEL - not validated for human use or clinical decisions
+
+o2_only:
+Windows: 22, valid model inputs: 19, rejected: 3
+Highest modeled window: 59.89 ml/kg/min (4.492 L/min STPD, 360-420 s)
+
+haldane:
+Windows: 22, valid model inputs: 19, rejected: 3
+Highest modeled window: 58.67 ml/kg/min (4.400 L/min STPD, 380-440 s)
+
+Synthetic demo CSVs written to demo-output (relative directory)
+
+Runtime: Python 3.12.16
+
+Patch-Anwendungspruefung auf abgerufenen Originaldateien: git apply --check erfolgreich (v0.1, inklusive datierter Aenderungshinweise).
+Firmware-Build, Windows-Batch und Hardware nicht verifiziert.
