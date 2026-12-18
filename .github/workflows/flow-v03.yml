@@ -1,0 +1,24 @@
+name: v0.3 offline flow calibration
+on:
+  push:
+    branches: ['cycling-lab-v*']
+    paths: ['hardware/flow-bench/**', '.github/workflows/flow-v03.yml']
+  pull_request:
+    paths: ['hardware/flow-bench/**', '.github/workflows/flow-v03.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s hardware/flow-bench -v
+      - run: python hardware/flow-bench/flow_cal.py demo flow-demo
+      - run: python hardware/flow-bench/flow_cal.py fit flow-demo/synthetic-fit.csv flow-demo/model.json
+      - run: python hardware/flow-bench/flow_cal.py verify flow-demo/model.json flow-demo/synthetic-verify.csv flow-demo/report.json

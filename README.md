@@ -1,10 +1,20 @@
 # VO2Max_v2 / OpenVO₂ Cycling Lab
 
-**Independent experimental fork — development work packages v0.1 and v0.2.**
+**Independent experimental fork — development work packages v0.1, v0.2 and v0.3.**
 
 Goal: an affordable, modular, repairable open-source VO₂ research prototype for cycling.
 
 ## Start here / Nachbau starten
+
+### v0.3 – offline flow-fixture software (no hardware needed)
+
+- [Deutsch – Durchfluss-Kalibrierung ausprobieren](hardware/flow-bench/START_HERE.de.md)
+- [English – technical workflow and candidate scan](hardware/flow-bench/README.md)
+- [ES · FR · IT · 简体中文 – quick start](hardware/flow-bench/START_HERE.i18n.md)
+
+**v0.3 is non-human bench research only.** No flow head is approved. The synthetic fit and independent verification tool do not establish respiratory safety or measurement accuracy.
+
+### v0.2 – ESP32 sensor bench
 
 - [Deutsch – Schritt-für-Schritt-Anleitung für Windows](hardware/bench/START_HERE.de.md)
 - [English – step-by-step Windows quick start](hardware/bench/START_HERE.md)
