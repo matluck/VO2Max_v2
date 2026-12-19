@@ -6,6 +6,8 @@
 > **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
 > [Sicherheit / Safety](SAFETY.md) · [Zweck / Scope](INTENDED_USE.md) · [Haftung / Liability](DISCLAIMER.md)
 
+**[OpenVO₂ Ramp Studio · Browser 0.5](tools/ramp-studio/)** · [OpenVO2.html](tools/ramp-studio/OpenVO2.html) herunterladen und offline öffnen. Separater Workout-Planer mit Export und Aktivitätsvergleich. Keine Verbindung zum Atemmessgerät.
+
 **[V0.4 · Synthetischer Rampentest](models/prototypes/v0.4/)** · 55 Szenarien zu Gasproben, Sensorzeit und Messbereich. Keine Messung am Menschen.
 
 **[V0.3 · Messbereich und Fehlerquellen](models/prototypes/v0.3/)** · Simulation mit 540 Prüfläufen. Keine Änderung der Hardware oder Firmware.

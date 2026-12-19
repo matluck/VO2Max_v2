@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OpenVO₂ · Ramp Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f4;color:#153538;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#102e32;color:white}.bar,main{max-width:1240px;margin:auto;padding:18px 26px}.bar,.line,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar strong{font-size:23px;letter-spacing:-1px}.bar strong span{color:#7fe0bf}.bar select{margin-left:auto;background:#204448;color:white;border:1px solid #477174;width:auto}.tag{font:bold 12px monospace;letter-spacing:1px;color:#a6e2d4}main{padding-top:22px}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;margin:0}h2{font-size:18px;margin:0 0 15px}p{margin:6px 0 13px}small,.sub,footer{font-size:13px;color:#486468}.safety,#err{padding:10px 14px;background:#fff2df;border-left:3px solid #cf7b20;font-size:13px;color:#764315;border-radius:4px;margin:16px 0}.grid{display:grid;grid-template-columns:335px minmax(0,1fr);gap:18px;align-items:start}article,aside{background:white;border:1px solid #d6e0e0;border-radius:16px;padding:20px;min-width:0}article+article{margin-top:16px}
+.fields,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:13px;font-weight:600;display:block}input,select,button{font:inherit;color:inherit;padding:10px;border:1px solid #c2d1d1;background:#fff;border-radius:8px;max-width:100%}input,select{width:100%;margin-top:4px;font-size:15px;font-weight:500}input:disabled{background:#ecf2f1;color:#586c6c}button,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#e5f7f1;border-color:#228779}button.primary{color:white;background:#066d62;border-color:#066d62}button.primary:hover{background:#004e47}button:disabled{opacity:.5;cursor:default}input:invalid{border-color:#b04a31}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dc8c26;outline-offset:2px}.full{grid-column:1/-1}.metrics{grid-template-columns:repeat(3,1fr);margin:4px 0 10px}.metrics div{background:#eff7f5;border-radius:10px;padding:12px}.metrics b{display:block;font-size:clamp(19px,2.1vw,28px);letter-spacing:-.7px}.metrics small{line-height:1.2;display:block;min-height:32px}.line{justify-content:space-between}.line h2{margin:0}.actions{gap:7px}.actions button{flex-grow:1}.rule{margin:16px 0;border-top:1px solid #dce5e4}details{margin-top:12px}summary{cursor:pointer;color:#066d62;font-weight:600}svg{display:block;width:100%;overflow:visible;touch-action:pan-y}#cursor{display:block;text-align:center;margin:0 auto 6px;font-size:14px;font-weight:650}input[type=range]{accent-color:#078676;display:block;padding:0;cursor:ew-resize}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#385355}.legend b:before{content:'';display:inline-block;width:10px;height:10px;background:var(--ink);border-radius:3px;margin-right:5px}.legend b{font-weight:500}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 4px;border-bottom:1px solid #dde6e5;text-align:right}td:first-child,th:first-child{text-align:left}footer{margin-top:19px}#msg,#report{white-space:pre-line;font-size:14px;color:#05635c;overflow-wrap:anywhere}#err{color:#a03924}#chart{margin:8px 0}.muted{opacity:.45}#offset{width:95px}.file{margin:6px 0 10px}.file input{font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.bar,main{padding:14px}.bar .tag{display:none}}@media(max-width:550px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}article,aside{padding:13px}.metrics{gap:5px}.metrics div{padding:8px}.metrics small{font-size:11px}.metrics b{font-size:17px}.bar strong{font-size:20px}.actions button{padding:8px}.sub{font-size:12px}}@media print{header select,button,.file,#scrub{display:none}.grid{display:block}article,aside{break-inside:avoid}body{background:white}}
+</style></head>
+<body><header><div class="bar"><strong>Open<span>VO₂</span></strong><span>Ramp Studio</span><span class="tag">OFFLINE / 0.5</span>
+<select id="lang" aria-label="Language"><option value="de">Deutsch</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="zh">中文</option></select></div></header>
+<main><h1 data-i="title"></h1><p class="sub" data-i="intro"></p><div class="safety" data-i="safe"></div>
+<div class="grid"><aside><div class="line"><h2 data-i="setup"></h2><button id="reset" data-i="reset"></button></div><div class="rule"></div>
+<div class="fields" id="fields">
+<label class="full"><span data-i="mode"></span><select id="mode"><option value="auto" data-i="auto"></option><option value="manual" data-i="manual"></option></select></label>
+<label><span>FTP · W</span><input id="ftp" type="number" min="40" max="600" required value="300"></label>
+<label><span data-i="weight"></span><input id="kg" type="number" min="25" max="250" step="0.1" value="74"></label>
+<label class="full"><span data-i="peak"></span><input id="peak" type="number" min="30" max="1200" placeholder="420"></label>
+<label><span data-i="goal"></span><input id="goal" type="number" min="8" max="12" value="10" required></label>
+<label><span data-i="reserve"></span><input id="reserve" type="number" min="0" max="4" value="2" required></label>
+<label><span data-i="start"></span><input id="start" type="number" min="10" max="500" required value="120"></label>
+<label><span data-i="rate"></span><input id="rate" type="number" min="1" max="100" step="0.1" value="30" required></label>
+<label class="full"><span data-i="style"></span><select id="step"><option value="10">10 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="60">60 s</option><option value="0" data-i="smooth"></option></select></label>
+</div><p class="sub" id="estimate"></p><details><summary data-i="how"></summary><p class="sub" data-i="formula"></p></details>
+<div class="rule"></div><label class="file"><span data-i="load"></span><input type="file" id="load" accept=".json"></label><div id="msg" role="status"></div>
+</aside><div>
+<article><div class="line"><h2 data-i="preview"></h2><small id="source"></small></div><div id="err" role="alert" hidden></div>
+<div id="out"><div class="metrics"><div><small data-i="expected"></small><b id="pval"></b></div><div><small data-i="ramp"></small><b id="dur"></b></div><div><small data-i="total"></small><b id="total"></b></div></div>
+<div class="legend"><b style="--ink:#7390a0" data-i="easy"></b><b style="--ink:#068075" data-i="rise"></b><b style="--ink:#d9831f" data-i="extra"></b><b id="actLabel" style="--ink:#8355af" hidden data-i="actual"></b></div>
+<svg id="chart" viewBox="0 0 700 272" role="img" aria-label="W / min"></svg>
+<output id="cursor"></output><input type="range" min="0" id="scrub" value="300" aria-label="s">
+<p class="sub" data-i="boundary"></p>
+<details><summary data-i="plan"></summary><table><thead><tr><th data-i="phase"></th><th>min:s</th><th>W</th></tr></thead><tbody id="rows"></tbody></table></details></div>
+</article>
+<article><h2 data-i="export"></h2><div class="actions" id="downloads"><button data-ext="json" class="primary">JSON</button><button data-ext="csv">CSV</button><button data-ext="fit">FIT</button><button data-ext="zwo">ZWO</button><button data-ext="erg">ERG</button><button data-ext="mrc">MRC</button></div>
+<p class="sub" id="exportHint"></p><p class="sub" data-i="compat"></p><div id="saved" role="status"></div></article>
+<article><h2 data-i="compare"></h2><p class="sub" data-i="local"></p><label class="file"><span data-i="activity"></span><input id="activity" type="file" accept=".fit,.csv"></label>
+<div id="analysis" hidden><div class="line"><label><span data-i="offset"></span> <input id="offset" required type="number" min="-7200" max="7200" value="0"></label><button id="clear" data-i="clear"></button></div></div><div id="report" role="status"></div></article>
+</div></div><footer>OpenVO₂ · matluck / VO2Max_v2 · GPLv3 · <span data-i="privacy"></span></footer></main>
+<script>
+'use strict';
+// OpenVO2 Ramp Studio · GPL-3.0 · NEW · 2026-12-19
+const dictionary=`
+title|Dein Rampentest|Your ramp test|Tu prueba de rampa|Votre test en rampe|Il tuo test a rampa|递增功率测试
+intro|Plane die Leistungskurve und vergleiche sie mit einer Aufzeichnung. Keine Trainersteuerung oder VO₂-Messung.|Plan a power curve and compare a recording. No trainer control or VO₂ measurement.|Planifica la potencia y compara un registro. Sin control del rodillo ni medición de VO₂.|Planifiez la puissance et comparez un enregistrement. Sans pilotage ni mesure de VO₂.|Pianifica la potenza e confronta una registrazione. Nessun controllo del rullo o misura VO₂.|规划功率曲线并比较骑行记录。不控制骑行台，不测量 VO₂。
+safe|Experimenteller Planer. Keine DIY-Atemmaske verwenden. Maximalbelastungen nur bei geklärter Eignung. Bei Beschwerden sofort stoppen. Vor dem Start Abbruchfunktion prüfen.|Experimental planner. Never use the DIY breathing device. Confirm suitability for maximal exertion. Stop immediately for symptoms. Check how to stop before starting.|Plan experimental. No uses la máscara casera. Confirma tu aptitud para el esfuerzo máximo. Para si hay síntomas. Comprueba cómo detener la sesión.|Outil expérimental. Ne pas utiliser le masque artisanal. Vérifier son aptitude à l’effort maximal et la procédure d’arrêt. Arrêter dès tout symptôme.|Pianificatore sperimentale. Non usare la maschera fai da te. Verifica idoneità e arresto prima dello sforzo massimale. Fermati subito in caso di sintomi.|实验性规划工具。严禁使用自制呼吸设备。确认适合极限运动，提前检查停止功能，如有不适立即停止。
+setup|Profil|Profile|Perfil|Profil|Profilo|个人设置
+reset|Beispiel|Example|Ejemplo|Exemple|Esempio|示例
+mode|Berechnung|Calculation|Cálculo|Calcul|Calcolo|计算方式
+auto|Adaptiv vor dem Test|Adaptive before test|Adaptativa antes del test|Adaptatif avant le test|Adattivo prima del test|测试前自适应
+manual|Manuell / festes Protokoll|Manual / fixed protocol|Manual / protocolo fijo|Manuel / protocole fixe|Manuale / protocollo fisso|手动固定方案
+weight|Gewicht · kg|Weight · kg|Peso · kg|Poids · kg|Peso · kg|体重 · kg
+peak|Bisherige oder geschätzte Spitze · W|Previous or estimated peak · W|Pico previo · W (opcional)|Pic précédent · W (facultatif)|Picco precedente · W (facoltativo)|上次递增测试峰值 · W（选填）
+goal|Ziel · min|Target · min|Objetivo · min|Cible · min|Obiettivo · min|目标时长 · 分
+reserve|Reserve · min|Reserve · min|Margen · min|Marge · min|Riserva · min|预留 · 分
+start|Start · W|Start · W|Inicio · W|Départ · W|Inizio · W|起始 · W
+rate|Anstieg · W/min|Rise · W/min|Subida · W/min|Pente · W/min|Salita · W/min|增幅 · W/min
+style|Stufendauer|Step duration|Duración del escalón|Durée du palier|Durata gradino|阶梯时长
+smooth|Kontinuierlich|Continuous|Continua|Continue|Continua|连续
+how|Wie wird gerechnet?|How is it calculated?|¿Cómo se calcula?|Comment se fait le calcul ?|Come si calcola?|计算方式说明
+formula|Ohne FTP wähle Manuell und gib eine Spitze an. Adaptive Vorgabe = 40 % der FTP zum Start. Ohne Vorwert gilt 140 % FTP als grobe Schätzung. Anstieg = Differenz zur Spitze geteilt durch Zielminuten, gerundet auf 0,1 W/min. Keine validierte Vorhersage. Gewicht dient nur W/kg. Für Vergleiche JSON erneut laden und gleiche Leistungsquelle nutzen.|Without FTP use manual mode and enter a peak. Adaptive start at 40% FTP. Without a prior peak, 140% FTP is a rough estimate. Rise equals remaining watts divided by target minutes, rounded to 0.1 W/min. Unvalidated. Weight only affects W/kg. Reload JSON and use the same power source for repeat tests.|Inicio adaptativo al 40 % FTP. Sin pico se estima el 140 % FTP. Pendiente = diferencia dividida por minutos, redondeada a 0,1 W/min. Sin validar. Peso solo para W/kg. Reutiliza JSON y el mismo medidor.|Départ adaptatif à 40 % FTP. Sans pic, estimation à 140 % FTP. Pente = écart divisé par les minutes, arrondi à 0,1 W/min. Non validé. Poids pour W/kg. Réutiliser JSON et le même capteur.|Inizio al 40% FTP. Senza picco si stima il 140% FTP. Salita = differenza divisa per minuti, arrotondata a 0,1 W/min. Non validato. Peso solo per W/kg. Riusa JSON e lo stesso misuratore.|自适应起点为 FTP 的 40%。无峰值时粗估为 FTP 的 140%。增幅为差值除以目标分钟，取至 0.1 W/min。未经验证。体重仅用于 W/kg。复测时载入 JSON 并使用相同功率计。
+load|Protokoll laden · JSON|Load protocol · JSON|Cargar plan · JSON|Charger · JSON|Carica · JSON|载入方案 · JSON
+preview|Leistungskurve|Power curve|Curva de potencia|Courbe de puissance|Curva di potenza|功率曲线
+expected|Geschätzte Spitze|Estimated peak|Pico estimado|Pic estimé|Picco stimato|预计峰值
+ramp|Rampe bis zur Marke|Ramp to marker|Rampa hasta marca|Rampe avant repère|Rampa al segno|至标记时长
+total|Dateidauer|File duration|Duración total|Durée totale|Durata totale|文件总时长
+easy|Locker|Easy|Suave|Facile|Facile|轻松
+rise|Rampe|Ramp|Rampa|Rampe|Rampa|递增
+extra|Reserve|Reserve|Margen|Marge|Riserva|预留
+actual|Ist|Actual|Real|Mesuré|Reale|实际
+boundary|Die Marke ist ein Planwert. Die orange Reserve erhöht die Last weiter. Du kannst jederzeit abbrechen. Das Dateiende belegt keine Ausbelastung.|The marker is an estimate. Orange reserve continues increasing power. Stop at any time. File end does not prove exhaustion.|La marca es orientativa. El margen naranja aumenta la potencia. Puedes parar en cualquier momento. El final no demuestra agotamiento.|Le repère est indicatif. La marge orange augmente la charge. Arrêt possible à tout moment. La fin ne prouve pas l’épuisement.|Il segno è una stima. La riserva arancione aumenta il carico. Puoi fermarti sempre. La fine non prova l’esaurimento.|标记为估值，橙色预留段继续增加功率。可随时停止。文件结束并不证明力竭。
+plan|Abschnitte und Dauer|Phases and duration|Fases y duración|Phases et durée|Fasi e durata|阶段和时长
+phase|Phase|Phase|Fase|Phase|Fase|阶段
+base|Ausgangsstufe|Baseline|Base|Base|Base|基准
+cool|Erholung|Recovery|Recuperación|Récupération|Recupero|恢复
+export|Workout speichern|Save workout|Guardar sesión|Enregistrer la séance|Salva allenamento|保存训练
+compat|JSON speichert die Eingaben, CSV die Sollwerte pro Sekunde. FIT und ERG nutzen Watt. ZWO und MRC benötigen dieselbe FTP wie hier. Geräte können die Stufenzahl begrenzen. Import und Leistung vorab prüfen.|JSON saves settings, CSV per-second targets. FIT and ERG use watts. ZWO and MRC need the same FTP. Device step limits vary. Check import and targets first.|JSON guarda ajustes, CSV objetivos por segundo. FIT y ERG usan vatios. ZWO y MRC requieren la misma FTP. Verifica importación, pasos y potencia.|JSON enregistre les réglages, CSV les cibles par seconde. FIT et ERG en watts. ZWO et MRC exigent la même FTP. Vérifier import, paliers et puissance.|JSON salva le impostazioni, CSV gli obiettivi al secondo. FIT ed ERG in watt. ZWO e MRC richiedono la stessa FTP. Verifica importazione, limiti e valori.|JSON 保存设置，CSV 每秒目标。FIT 和 ERG 使用瓦数。ZWO 和 MRC 需相同 FTP。设备可能限制步数，导入后请核对。
+fitnote|FIT braucht Stufen. Wähle eine Stufendauer.|FIT needs steps. Select a step duration.|FIT requiere escalones.|Pour FIT, choisir des paliers.|FIT richiede gradini.|FIT 需选择阶梯时长。
+compare|Aufzeichnung vergleichen|Compare recording|Comparar registro|Comparer un enregistrement|Confronta registrazione|比较骑行记录
+local|Lade eine einzelne Aktivität. Richte Sekunde 0 des Plans auf den passenden Zeitpunkt der Aufzeichnung aus. Lücken werden ausgelassen.|Load one activity. Align plan second 0 with the matching recording time. Gaps are omitted.|Carga una actividad y alinea el inicio del plan. Se omiten huecos.|Charger une activité et aligner le début du plan. Les lacunes sont ignorées.|Carica una attività e allinea l’inizio. I dati mancanti vengono esclusi.|载入单次活动，设置计划起点在记录中的时间。缺失的数据跳过。
+activity|Aktivität · FIT oder CSV|Activity · FIT or CSV|Actividad · FIT o CSV|Activité · FIT ou CSV|Attività · FIT o CSV|活动 · FIT 或 CSV
+offset|Planstart in Aufnahme · s|Plan start in recording · s|Inicio en registro · s|Début dans le fichier · s|Inizio nella registrazione · s|计划在记录中的起点 · 秒
+clear|Entfernen|Remove|Quitar|Retirer|Rimuovi|移除
+coverage|Rampensekunden mit Wattdaten|Ramp seconds with power|Segundos de rampa con potencia|Secondes de rampe avec puissance|Secondi di rampa con potenza|有功率的递增秒数
+mae|Mittlere absolute Abweichung|Mean absolute error|Error absoluto medio|Écart absolu moyen|Errore assoluto medio|平均绝对误差
+hr|Höchster Puls|Peak HR|Pulso máximo|FC max|FC max|最高心率
+privacy|Alle Daten bleiben lokal. Keine Konten, keine Cloud.|All data stays local. No accounts or cloud.|Datos locales. Sin cuenta ni nube.|Données locales. Sans compte ni cloud.|Dati locali. Senza account o cloud.|数据仅保留在本地，无需账户或云端。
+invalid|Eingaben prüfen. Spitze über Start, Rampendauer 3–25 min, maximal 1.500 W.|Check inputs. Peak above start, ramp 3–25 min, max 1,500 W.|Revisa los valores. Pico sobre inicio, 3–25 min, máx. 1500 W.|Vérifier la saisie. Pic au-dessus du départ, 3–25 min, max. 1500 W.|Controlla i valori. Picco sopra inizio, 3–25 min, max 1500 W.|请检查输入。峰值需高于起点，时长 3–25 分，最大 1500 W。
+bad|Datei ungültig oder nicht unterstützt.|Invalid or unsupported file.|Archivo inválido o incompatible.|Fichier invalide ou incompatible.|File non valido o non supportato.|文件无效或不支持。
+warning|Erwartete Dauer außerhalb von 8–12 Minuten.|Expected duration outside 8–12 minutes.|Duración fuera de 8–12 minutos.|Durée hors de 8 à 12 minutes.|Durata fuori da 8–12 minuti.|预计时长超出 8–12 分钟。
+`.trim().split('\n').map(l=>l.split('|'));
+const defaults={mode:'auto',ftp:300,kg:74,peak:null,goal:10,reserve:2,start:120,rate:30,step:10};
+function check(x){if(!x)throw Error('invalid')}
+function build(v){
+ const {mode,ftp,kg,goal,reserve,step}=v,auto=mode==='auto';
+ const range=(x,a,b,k=1)=>Number.isFinite(x)&&x>=a&&x<=b&&Math.abs(Math.round(x*k)-x*k)<1e-6;
+ check((auto||mode==='manual')&&(range(ftp,40,600)||(!auto&&ftp===null&&v.peak!==null))&&
+  (kg===null||range(kg,25,250,10))&&(v.peak===null||range(v.peak,30,1200))&&
+  range(goal,8,12)&&range(reserve,0,4)&&[0,10,20,30,60].includes(step));
+ const peak=v.peak??Math.round(ftp*1.4),start=auto?Math.round(.4*ftp):v.start;
+ const rate=auto?Math.round((peak-start)*10/goal)/10:v.rate;
+ check(range(start,10,500)&&start<peak&&range(rate,1,100,10));
+ const expected=Math.round(60*(peak-start)/rate),length=expected+60*reserve;
+ check(expected>=180&&expected<=1500&&start+rate*length/60<=1500);
+ const easy=Math.max(10,Math.round(start*.6)),list=[];
+ function add(kind,d,a,b=a){list.push({kind,t:list.length?list.at(-1).end:0,d,a,b,end:(list.at(-1)?.end||0)+d})}
+ add('easy',180,easy);add('base',120,start);
+ const watts=s=>Math.round(start+rate*s/60);
+ if(step)for(let s=0;s<length;s+=step)add(s<expected?'rise':'extra',Math.min(step,length-s),watts(s));
+ else add('rise',length,start,watts(length));
+ add('cool',300,easy);
+ const end=300+length,mark=300+expected,total=end+300;
+ const power=new Array(total);
+ for(const r of list)for(let i=0;i<r.d;i++)power[r.t+i]=r.a+(r.b-r.a)*i/r.d;
+ return {v:{...v,start,rate},peak,start,rate,expected,list,end,mark,total,power,easy}
+}
+function crc(a){
+ let c=0;for(let byte of a){c^=byte;for(let j=0;j<8;j++)c=c&1?(c>>>1)^0xa001:c>>>1}return c
+}
+function fit(p){
+ check(p.v.step);
+ const body=[],u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ function def(local,global,fields){body.push(64+local,0,0,...u16(global),fields.length,...fields.flat())}
+ const time=Math.floor(Date.now()/1000)-631065600;
+ def(0,0,[[0,1,0],[1,2,132],[2,2,132],[3,4,140],[4,4,134]]);
+ body.push(0,5,...u16(255),...u16(1),...u32(1),...u32(time));
+ def(1,26,[[4,1,0],[6,2,132],[8,16,7]]);
+ body.push(1,2,...u16(p.list.length),...Array.from('OpenVO2 Ramp'.padEnd(16,'\0'),s=>s.charCodeAt(0)));
+ def(2,27,[[254,2,132],[1,1,0],[2,4,134],[3,1,0],[4,4,134],[5,4,134],[6,4,134],[7,1,0]]);
+ p.list.forEach((s,i)=>body.push(2,...u16(i),0,...u32(s.d*1000),4,...u32(0),...u32(s.a+1000),...u32(s.a+1000),s.kind==='cool'?3:i<2?2:0));
+ const head=[14,16,...u16(2100),...u32(body.length),46,70,73,84];
+ return Uint8Array.from([...head,...u16(crc(head)),...body,...u16(crc(body))])
+}
+function exportData(p,ext){
+ const {v,list,power}=p;
+ if(ext==='mrc'||ext==='zwo')check(v.ftp);
+ if(ext==='fit')return fit(p);
+ if(ext==='json')return JSON.stringify({schema:'openvo2-ramp-0.5',settings:v,segments:list},null,2);
+ if(ext==='csv')return 'elapsed_s,target_w,phase\r\n'+list.map(r=>Array.from({length:r.d},(_,i)=>[r.t+i,+power[r.t+i].toFixed(4),r.kind].join(',')).join('\r\n')).join('\r\n')+'\r\n';
+ if(ext==='zwo'){
+ const ratio=w=>(w/v.ftp).toFixed(7);
+ return '<workout_file>\n<author>OpenVO2</author><name>OpenVO2 Ramp</name><description>FTP '+v.ftp+' W. Plan only. File end is not exhaustion.</description><sportType>bike</sportType><tags/><workout>\n'+list.map(s=>s.a===s.b?'<SteadyState Duration="'+s.d+'" Power="'+ratio(s.a)+'"/>':'<Ramp Duration="'+s.d+'" PowerLow="'+ratio(s.a)+'" PowerHigh="'+ratio(s.b)+'"/>').join('\n')+'\n</workout>\n</workout_file>'
+ }
+ check(ext==='erg'||ext==='mrc');
+ let pct=ext==='mrc',point=(t,w)=>(t/60).toFixed(7)+'\t'+(pct?(100*w/v.ftp).toFixed(5):w);
+ return ['[COURSE HEADER]','VERSION = 2','UNITS = ENGLISH','DESCRIPTION = OpenVO2 Ramp'+(v.ftp?' FTP '+v.ftp+' W':''),'FILE NAME = OpenVO2.'+ext,'MINUTES\t'+(pct?'PERCENT':'WATTS'),'[END COURSE HEADER]','[COURSE DATA]',...list.flatMap(s=>[point(s.t,s.a),point(s.end,s.b)]),'[END COURSE DATA]',''].join('\r\n')
+}
+function protocol(s){
+ const obj=JSON.parse(s);check(obj.schema==='openvo2-ramp-0.5');
+ const p=build(obj.settings);check(JSON.stringify(p.list)===JSON.stringify(obj.segments));return Object.fromEntries(keys.map(k=>[k,p.v[k]]))
+}
+// Read only timestamp, cycling power and HR from uncompressed .fit containers.
+function readFIT(a){
+ const d=new DataView(a.buffer,a.byteOffset,a.byteLength),n=a[0];
+ check([12,14].includes(n)&&String.fromCharCode(...a.slice(8,12))==='.FIT');
+ const end=n+d.getUint32(4,true);check(end+2===a.length);
+ check(n===12||!d.getUint16(12,true)||!crc(a.subarray(0,14)));
+ check(!crc(a)||crc(a.subarray(n,end))===d.getUint16(end,true));
+ let i=n,defs=[],time=null,rows=[],type;
+ while(i<end){
+ const h=a[i++],compressed=h&128,id=compressed?(h>>5)&3:h&15;
+ if(!compressed&&(h&64)){
+ i++;let le=a[i++]===0,g=d.getUint16(i,le);i+=2;
+ let count=a[i++],fields=[];
+ for(let j=0;j<count;j++){fields.push([a[i],a[i+1]]);i+=3}
+ if(h&32){let m=a[i++];for(let j=0;j<m;j++){fields.push([-1,a[i+1]]);i+=3}}
+ defs[id]={g,le,fields};continue
+ }
+ check(defs[id]);const {g,le,fields}=defs[id];let w=null,hr=null,stamped=false;
+ if(compressed){check(time!==null);time+=((h&31)-(time&31)+32)%32;stamped=true}
+ for(let [f,size] of fields){
+ check(size>0&&i+size<=end);
+ if(f===253&&size===4){time=d.getUint32(i,le);stamped=time!==4294967295}
+ if(g===0&&f===0)type=a[i];
+ if(g===20&&f===7&&size===2){let val=d.getUint16(i,le);if(val!==65535)w=val}
+ if(g===20&&f===3&&a[i]!==255&&a[i]>0)hr=a[i];
+ i+=size
+ }
+ if(g===20&&stamped){check(rows.length<100000);rows.push([time,w,hr])}
+ }
+ check(type===4&&i===end&&rows.length);
+ let t0=rows[0][0];return rows.map(([t,w,h])=>[t-t0,w,h])
+}
+function readCSV(s){
+ const lines=s.trim().replace(/^\uFEFF/,'').split(/\r?\n/);check(lines.length<=100001);
+ const sep=lines[0].includes(';')?';':',',head=lines.shift().toLowerCase().split(sep).map(x=>x.trim());
+ const ti=head.indexOf('elapsed_s'),wi=head.indexOf('power_w'),hi=head.indexOf('hr_bpm');check(ti>=0&&wi>=0);
+ function val(x){return !x?.trim()?null:Number(x.trim().replace(',','.'))}
+ return lines.filter(x=>x.trim()).map(x=>{let a=x.split(sep);return [val(a[ti]),val(a[wi]),val(a[hi])]})
+}
+function clean(rows){
+ const data=new Map();
+ for(let [t,w,h] of rows){
+ check(Number.isInteger(t)&&t>=0&&t<172800&&(w===null||Number.isFinite(w)&&w>=0&&w<5000)&&(h===null||Number.isFinite(h)&&h>=0&&h<=254));
+ data.set(t,{w,h})
+ }
+ check([...data.values()].some(r=>r.w!==null));return data
+}
+function compare(p,data,offset){
+ const points=[];let diff=0,n=0,hr=0;
+ for(let t=0;t<p.total;t++){
+ let r=data.get(t+offset);if(!r)continue;
+ if(r.w!==null)points.push([t,r.w]);
+ if(t<300||t>=p.end)continue;
+ if(r.w!==null){diff+=Math.abs(r.w-p.power[t]);n++}
+ hr=Math.max(hr,r.h||0)
+ }
+ return {points,n,mae:n?diff/n:null,hr}
+}
+// UI
+const $=id=>document.getElementById(id),keys=Object.keys(defaults);
+let lang=1,p=null,data=null,strings={};
+const time=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const fmt=(n,d=1)=>n.toLocaleString($('lang').value,{maximumFractionDigits:d});
+function translate(){
+ lang=$('lang').selectedIndex+1;document.documentElement.lang=$('lang').value;
+ for(let row of dictionary)strings[row[0]]=row[lang];
+ document.querySelectorAll('[data-i]').forEach(x=>x.textContent=strings[x.dataset.i]);
+ $('msg').textContent='';$('saved').textContent='';render()
+}
+function inputs(){
+ const v={};for(const k of keys){let x=$(k);if(!x.disabled)check(x.validity.valid);v[k]=k==='mode'?x.value:x.value===''?null:Number(x.value)}
+ return v
+}
+function fill(v){for(const k of keys)$(k).value=v[k]??'';render()}
+function draw(){
+ const t=strings,off=Number($('offset').value),obs=data&&$('offset').validity.valid&&Number.isInteger(off)?compare(p,data,off):null;
+ $('report').textContent=obs?[t.coverage+' · '+obs.n+' / '+(p.end-300),t.mae+' · '+(obs.n?fmt(obs.mae)+' W':'—'),t.hr+' · '+(obs.hr?obs.hr+' bpm':'—')].join('\n'):'';
+ $('actLabel').hidden=!obs;
+ const max=Math.ceil(Math.max(p.peak,...p.power,...(obs?.points.map(r=>r[1])||[]))/100)*100;
+ const X=s=>54+626*s/p.total,Y=w=>231-202*w/max,fs=$('chart').clientWidth<480?20:14;
+ let svg='<g font-size="'+fs+'" fill="#496268" font-family="system-ui">';
+ for(let j=0;j<=4;j++){let v=max*j/4;svg+='<path d="M54 '+Y(v)+'H680" stroke="#dbe5e5"/><text x="46" y="'+(Y(v)+5)+'" text-anchor="end">'+v+'</text>'}
+ let interval=p.total>1500?300:p.total>900?240:180;
+ for(let s=0;s<p.total-65;s+=interval)svg+='<text x="'+X(s)+'" y="257" text-anchor="middle">'+(s/60)+'</text>';
+ svg+='<text x="679" y="257" text-anchor="end">min</text><text x="20" y="18">W</text>';
+ const colors=['#698a9a','#057c71','#d67c18','#698a9a'];
+ [0,300,p.mark,p.end].forEach((a,i)=>{
+ let b=[300,p.mark,p.end,p.total][i];if(a>=b)return;
+ let path='M'+X(a)+' '+Y(p.power[a]);
+ for(let s=a+1;s<b;s++)if(p.power[s]!==p.power[s-1])path+=(p.v.step?' H'+X(s)+' V':' L'+X(s)+' ')+Y(p.power[s]);
+ path+=' H'+X(b);
+ svg+='<path fill="'+colors[i]+'" opacity=".10" d="'+path+' V231 H'+X(a)+'Z"/><path fill="none" stroke="'+colors[i]+'" stroke-width="3" d="'+path+'"/>';
+ });
+ if(obs){let last=-2,d='';for(const [s,w] of obs.points){d+=(s===last+1?'L':'M')+X(s)+' '+Y(w)+' ';last=s}
+ svg+='<path d="'+d+'" stroke="#8355af" stroke-width="1.8" opacity=".8" fill="none"/>'}
+ svg+='<path d="M'+X(p.mark)+' 22V231" stroke="#b56610" stroke-dasharray="5 5"/><text x="'+X(p.mark)+'" y="18" text-anchor="middle" fill="#985108">'+p.peak+' W</text><g id="pointer"></g></g>';
+ $('chart').innerHTML=svg;cursor()
+}
+function cursor(){
+ if(!p)return;let s=Math.min(p.total-1,Number($('scrub').value)),x=54+626*s/p.total;
+ $('pointer').innerHTML='<path d="M'+x+' 27V231" stroke="#243c47" stroke-width="1.6"/>';
+ let w=data?.get(s+Number($('offset').value))?.w;
+ $('cursor').textContent=time(s)+' · '+strings[p.list.find(r=>s<r.end).kind]+' · '+fmt(p.power[s])+' W'+(w!=null?' · '+strings.actual+' '+fmt(w)+' W':'')
+}
+function render(){
+ let auto=$('mode').value==='auto';$('ftp').required=auto;$('peak').required=!auto&&!$('ftp').value;$('goal').disabled=!auto;$('start').disabled=$('rate').disabled=auto;
+ $('saved').textContent='';$('estimate').textContent='';$('report').textContent='';$('source').textContent='';$('exportHint').textContent='';
+ try{p=build(inputs())}catch{p=null}
+ $('out').hidden=!p;$('err').hidden=!!p;$('err').textContent=strings.invalid;
+ document.querySelectorAll('[data-ext]').forEach(b=>b.disabled=!p||(!p.v.ftp&&['mrc','zwo'].includes(b.dataset.ext))||(!p.v.step&&b.dataset.ext==='fit'));
+ if(!p)return;
+ const t=strings;
+ if(auto){$('start').value=p.start;$('rate').value=p.rate}
+ $('peak').placeholder=p.v.ftp?Math.round(p.v.ftp*1.4):'W';
+ $('estimate').textContent=(p.v.peak?'':'FTP × 1.4 ≈ ')+p.peak+' W'+(p.v.kg?' · '+fmt(p.peak/p.v.kg,2)+' W/kg':'')+((p.expected<480||p.expected>720)?' · '+t.warning:'');
+ $('pval').textContent=p.peak+' W';$('dur').textContent=time(p.expected);$('total').textContent=time(p.total);
+ $('source').textContent='+'+fmt(p.rate)+' W/min'+(p.v.step?' · '+p.v.step+' s':'');
+ $('exportHint').textContent=p.v.step?'FIT · '+p.list.length+' · '+Math.max(...p.power).toFixed(0)+' W max':t.fitnote;
+ $('scrub').max=p.total-1;
+ const phases=[['easy',0,180],['base',180,300],['rise',300,p.mark],['extra',p.mark,p.end],['cool',p.end,p.total]];
+ $('rows').innerHTML=phases.filter(([,a,b])=>b>a).map(([k,a,b])=>'<tr><td>'+t[k]+'</td><td>'+time(b-a)+'</td><td>'+fmt(p.power[a])+(p.power[b-1]!==p.power[a]?' → '+fmt(p.power[b-1]):'')+'</td></tr>').join('');
+ draw()
+}
+$('lang').onchange=translate;
+$('fields').onchange=$('fields').oninput=()=>{$('msg').textContent='';render()};
+$('reset').onclick=()=>{$('msg').textContent='';$('scrub').value=300;clearData();fill(defaults)};
+$('scrub').oninput=cursor;
+$('chart').onpointermove=e=>{if(p&&e.pointerType==='mouse')point(e)};
+$('chart').onpointerdown=point;
+function point(e){if(!p)return;let r=$('chart').getBoundingClientRect();$('scrub').value=Math.round(((e.clientX-r.left)*700/r.width-54)*p.total/626);cursor()}
+function clearData(){data=null;$('activity').value='';$('analysis').hidden=true;$('offset').value=0;$('report').textContent='';if(p)draw()}
+$('clear').onclick=clearData;$('offset').oninput=()=>{if(p)draw()};
+$('load').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{check(f.size<=500000);const v=protocol(await f.text());clearData();fill(v);$('msg').textContent='✓ '+f.name}
+ catch{$('msg').textContent=strings.bad}e.target.value=''
+};
+$('activity').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;clearData();
+ try{check(f.size<=16000000);data=clean(/\.fit$/i.test(f.name)?readFIT(new Uint8Array(await f.arrayBuffer())):readCSV(await f.text()));$('analysis').hidden=false;if(p)draw()}
+ catch{$('report').textContent=strings.bad}
+};
+$('downloads').onclick=e=>{
+ const ext=e.target.dataset.ext;if(!ext||!p)return;
+ const a=document.createElement('a'),raw=exportData(p,ext);
+ a.href=URL.createObjectURL(new Blob([raw],{type:ext==='fit'?'application/octet-stream':'text/plain;charset=utf-8'}));
+ a.download='OpenVO2-'+p.start+'W-'+p.rate+'Wmin-'+(p.v.step||'linear')+'-'+(p.v.ftp||'no')+'FTP.'+ext;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('saved').textContent='↓ '+a.download
+};
+window.addEventListener('resize',()=>{if(p)draw()});
+translate();
+</script></body></html>
