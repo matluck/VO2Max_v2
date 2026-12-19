@@ -6,6 +6,8 @@
 > **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
 > [Sicherheit / Safety](SAFETY.md) · [Zweck / Scope](INTENDED_USE.md) · [Haftung / Liability](DISCLAIMER.md)
 
+**[Compact V0.8](models/prototypes/v0.8/)** · [Interaktive Ansicht](models/prototypes/v0.8/OpenVO2-V08.html) mit zurückgesetzten Modulen und direktem Vergleich zu A7. Gesperrte Bauraummodelle. Niemals aufsetzen.
+
 **[Compact V0.7 · Drei Maskenvarianten](models/prototypes/v0.7/)** · [Interaktive Ansicht](models/prototypes/v0.7/OpenVO2-Compact.html) mit Schwerpunkt, Deckeln und Modulvergleich. Gesperrte Bauraummodelle. Niemals aufsetzen.
 
 **[Geräteansicht V0.6](models/prototypes/v0.6/)** · [Offline-3D-Modell](models/prototypes/v0.6/OpenVO2-V06.html) mit Maskenschnitt, Leitungen und Elektronikbox. Digitale Bauraumstudie ohne Funktionsfreigabe.

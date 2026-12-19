@@ -1,5 +1,7 @@
 # VO2Max_v2
 
+- 19.12.2026 · [V0.8 Compact](models/prototypes/v0.8/) vergleicht Kippmoment, Modulzugang und Bauraum mit A7. Separate Simulation zur Teilstromentnahme.
+
 - 19.12.2026 · [V0.7 Compact](models/prototypes/v0.7/) vergleicht seitliche, vertikale und ringförmige Modulplätze mit drei gesperrten STEP-Modellen und einem Offline-Viewer.
 
 - 19.12.2026 · [V0.6 · Digitale Bauraumstudie](models/prototypes/v0.6/) mit 18 Baugruppen, STEP-Export und interaktiver Schnitt- und Serviceansicht. Keine Änderung der Firmware.
