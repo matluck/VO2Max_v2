@@ -1,5 +1,7 @@
 # VO2Max_v2
 
+- 19.12.2026 · [V0.3](models/prototypes/v0.3/) ergänzt das Rechenmodell mit Testfällen und Sensorvergleich für 200 bis 250 €.
+
 - 19.12.2026 · [Offline-3D-Ansicht mit Montage und Bemaßung](models/prototypes/v0.2/) ergänzt. CAD-Geometrie und Prüfstatus unverändert.
 
 - 18.12.2026 · [Mechanik V0.2](models/prototypes/v0.2/) als separate Passprobe. Teilbarer Kanal, entnehmbarer Block, CAD-Tests und offener Prüfplan. Bisherige Modelle unverändert.
