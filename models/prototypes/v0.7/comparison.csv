@@ -1,0 +1,4 @@
+variant,width_mm,height_mm,projection_mm,module_g,total_g,CGx_mm,CGy_mm,CGz_mm,moment_Nm,sight_proxy_deg,total_low_density_g,total_high_density_g,pack_panels
+A,102.0,86.0,55.0,143.0,218.0,-14.18,-1.04,1.38,0.16,14.1,210.5,225.5,1
+B,86.0,102.0,55.0,143.0,218.0,-14.18,0.43,0.78,0.16,10.7,210.5,225.5,1
+C,109.0,109.0,55.0,143.8,218.8,-14.07,2.23,-1.14,0.161,9.1,211.2,226.4,1

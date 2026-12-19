@@ -6,6 +6,8 @@
 > **Dry bench only.** Never breathe through the device or fit it to anyone. No live battery, exercise or medical use. Blockage and rebreathing can cause serious injury.  
 > [Sicherheit / Safety](SAFETY.md) · [Zweck / Scope](INTENDED_USE.md) · [Haftung / Liability](DISCLAIMER.md)
 
+**[Compact V0.7 · Drei Maskenvarianten](models/prototypes/v0.7/)** · [Interaktive Ansicht](models/prototypes/v0.7/OpenVO2-Compact.html) mit Schwerpunkt, Deckeln und Modulvergleich. Gesperrte Bauraummodelle. Niemals aufsetzen.
+
 **[Geräteansicht V0.6](models/prototypes/v0.6/)** · [Offline-3D-Modell](models/prototypes/v0.6/OpenVO2-V06.html) mit Maskenschnitt, Leitungen und Elektronikbox. Digitale Bauraumstudie ohne Funktionsfreigabe.
 
 **[OpenVO₂ Ramp Studio · Browser 0.5](tools/ramp-studio/)** · [OpenVO2.html](tools/ramp-studio/OpenVO2.html) herunterladen und offline öffnen. Separater Workout-Planer mit Export und Aktivitätsvergleich. Keine Verbindung zum Atemmessgerät.
