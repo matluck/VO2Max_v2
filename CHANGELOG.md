@@ -1,5 +1,7 @@
 # VO2Max_v2
 
+- 19.12.2026 · [V0.4](models/prototypes/v0.4/) vergleicht synthetische Rampen mit 30-s-Fenstern, Mischmodellen und Bereichsprüfung. Hardware und Firmware unverändert.
+
 - 19.12.2026 · [V0.3](models/prototypes/v0.3/) ergänzt das Rechenmodell mit Testfällen und Sensorvergleich für 200 bis 250 €.
 
 - 19.12.2026 · [Offline-3D-Ansicht mit Montage und Bemaßung](models/prototypes/v0.2/) ergänzt. CAD-Geometrie und Prüfstatus unverändert.
