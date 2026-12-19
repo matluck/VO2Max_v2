@@ -1,0 +1,12 @@
+Overlap mm3 []
+Lift OK 8
+Lift OK 9
+Lift OK 16
+Lift OK 15
+Lift OK 12
+Lift OK 11
+Lift OK 13
+Lift OK 14
+Lift OK 10
+BRep pairs 378 bodies 28
+Nominal chamber mL 1017.8760197630929
